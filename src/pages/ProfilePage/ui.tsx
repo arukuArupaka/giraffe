@@ -1,5 +1,11 @@
 import React from "react";
-import { ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
+import {
+  Image,
+  ScrollView,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { NavigationService } from "../../shared/lib/navigation";
 import { THEME } from "../../shared/styles/theme";
 import { Button } from "../../widgets/atoms/Button";
@@ -27,11 +33,10 @@ export const ProfilePageUI: React.FC = () => {
     <ScrollView style={styles.container}>
       <View style={styles.header}>
         <View style={styles.avatarContainer}>
-          <View style={styles.avatar}>
-            <CustomText variant="h1" color="inverse">
-              あ
-            </CustomText>
-          </View>
+          <Image
+            source={require("@/assets/images/giraffe.png")}
+            style={styles.avatarImage}
+          />
         </View>
 
         <CustomText variant="h2" weight="semibold" style={styles.nickname}>
@@ -174,13 +179,9 @@ const styles = StyleSheet.create({
   avatarContainer: {
     marginBottom: THEME.spacing.md,
   },
-  avatar: {
+  avatarImage: {
     width: 80,
     height: 80,
-    borderRadius: 40,
-    backgroundColor: THEME.colors.primary[500],
-    alignItems: "center",
-    justifyContent: "center",
   },
   nickname: {
     marginBottom: THEME.spacing.xs,
