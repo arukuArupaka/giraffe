@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
-import { View, StyleSheet, ScrollView, TouchableOpacity, FlatList } from 'react-native';
-import { CustomText } from '../../widgets/atoms/Text';
-import { Button } from '../../widgets/atoms/Button';
-import { Icon } from '../../widgets/atoms/Icon';
-import { UserCardMinimal } from '../../widgets/molecules/UserCardMinimal';
-import { THEME } from '../../shared/styles/theme';
-import { NavigationService } from '../../shared/lib/navigation';
+import React, { useState } from "react";
+import { FlatList, StyleSheet, TouchableOpacity, View } from "react-native";
+import { NavigationService } from "../../shared/lib/navigation";
+import { THEME } from "../../shared/styles/theme";
+import { Button } from "../../widgets/atoms/Button";
+import { Icon } from "../../widgets/atoms/Icon";
+import { CustomText } from "../../widgets/atoms/Text";
+import { UserCardMinimal } from "../../widgets/molecules/UserCardMinimal";
 
 interface Friend {
   id: string;
@@ -20,43 +20,45 @@ interface Friend {
 
 const mockFriends: Friend[] = [
   {
-    id: '1',
-    nickname: '勉強マスター',
+    id: "1",
+    nickname: "こうき",
     level: 8,
-    title: '伝説',
-    department: '情報学部',
+    title: "伝説",
+    department: "理工学部",
     grade: 3,
-    recentActivity: 'データベース課題を提出',
+    recentActivity: "データベース課題を提出",
   },
   {
-    id: '2',
-    nickname: '課題キラー',
+    id: "2",
+    nickname: "たいが",
     level: 7,
-    title: 'マスター',
-    department: '情報学部',
+    title: "マスター",
+    department: "理工学部",
     grade: 2,
-    recentActivity: 'アルゴリズム課題を提出',
+    recentActivity: "アルゴリズム課題を提出",
   },
   {
-    id: '3',
-    nickname: '提出王',
+    id: "3",
+    nickname: "堀ちゃん",
     level: 6,
-    title: '達人',
-    department: '情報学部',
+    title: "達人",
+    department: "理工学部",
     grade: 3,
-    recentActivity: 'Web開発課題を提出',
+    recentActivity: "Web開発課題を提出",
   },
 ];
 
 export const FriendsPageUI: React.FC = () => {
-  const [selectedTab, setSelectedTab] = useState<'friends' | 'requests' | 'search'>('friends');
+  const [selectedTab, setSelectedTab] = useState<
+    "friends" | "requests" | "search"
+  >("friends");
 
   const handleAddFriend = () => {
-    NavigationService.navigate('/friend/search');
+    NavigationService.navigate("/friend/search");
   };
 
   const handleFriendPress = (friendId: string) => {
-    NavigationService.navigate('/friend/[id]', { id: friendId });
+    NavigationService.navigate("/friend/[id]", { id: friendId });
   };
 
   const renderFriendItem = ({ item }: { item: Friend }) => (
@@ -70,7 +72,7 @@ export const FriendsPageUI: React.FC = () => {
 
   const renderTabContent = () => {
     switch (selectedTab) {
-      case 'friends':
+      case "friends":
         return (
           <FlatList
             data={mockFriends}
@@ -80,20 +82,32 @@ export const FriendsPageUI: React.FC = () => {
             showsVerticalScrollIndicator={false}
           />
         );
-      case 'requests':
+      case "requests":
         return (
           <View style={styles.emptyState}>
-            <Icon name="person-add" size={48} color={THEME.colors.text.tertiary} />
-            <CustomText variant="body" color="secondary" style={styles.emptyText}>
+            <Icon
+              name="person-add"
+              size={48}
+              color={THEME.colors.text.tertiary}
+            />
+            <CustomText
+              variant="body"
+              color="secondary"
+              style={styles.emptyText}
+            >
               友達リクエストはありません
             </CustomText>
           </View>
         );
-      case 'search':
+      case "search":
         return (
           <View style={styles.emptyState}>
             <Icon name="search" size={48} color={THEME.colors.text.tertiary} />
-            <CustomText variant="body" color="secondary" style={styles.emptyText}>
+            <CustomText
+              variant="body"
+              color="secondary"
+              style={styles.emptyText}
+            >
               友達を検索して追加しましょう
             </CustomText>
             <Button
@@ -126,43 +140,43 @@ export const FriendsPageUI: React.FC = () => {
         <TouchableOpacity
           style={[
             styles.tabButton,
-            selectedTab === 'friends' && styles.activeTab
+            selectedTab === "friends" && styles.activeTab,
           ]}
-          onPress={() => setSelectedTab('friends')}
+          onPress={() => setSelectedTab("friends")}
         >
-          <CustomText 
-            variant="body" 
-            color={selectedTab === 'friends' ? 'inverse' : 'secondary'}
+          <CustomText
+            variant="body"
+            color={selectedTab === "friends" ? "inverse" : "secondary"}
           >
             友達 ({mockFriends.length})
           </CustomText>
         </TouchableOpacity>
-        
+
         <TouchableOpacity
           style={[
             styles.tabButton,
-            selectedTab === 'requests' && styles.activeTab
+            selectedTab === "requests" && styles.activeTab,
           ]}
-          onPress={() => setSelectedTab('requests')}
+          onPress={() => setSelectedTab("requests")}
         >
-          <CustomText 
-            variant="body" 
-            color={selectedTab === 'requests' ? 'inverse' : 'secondary'}
+          <CustomText
+            variant="body"
+            color={selectedTab === "requests" ? "inverse" : "secondary"}
           >
             リクエスト (0)
           </CustomText>
         </TouchableOpacity>
-        
+
         <TouchableOpacity
           style={[
             styles.tabButton,
-            selectedTab === 'search' && styles.activeTab
+            selectedTab === "search" && styles.activeTab,
           ]}
-          onPress={() => setSelectedTab('search')}
+          onPress={() => setSelectedTab("search")}
         >
-          <CustomText 
-            variant="body" 
-            color={selectedTab === 'search' ? 'inverse' : 'secondary'}
+          <CustomText
+            variant="body"
+            color={selectedTab === "search" ? "inverse" : "secondary"}
           >
             検索
           </CustomText>
@@ -180,9 +194,9 @@ const styles = StyleSheet.create({
     backgroundColor: THEME.colors.background.secondary,
   },
   header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     padding: THEME.spacing.lg,
     backgroundColor: THEME.colors.background.primary,
   },
@@ -190,16 +204,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: THEME.spacing.md,
   },
   tabContainer: {
-    flexDirection: 'row',
+    flexDirection: "row",
     backgroundColor: THEME.colors.background.primary,
     paddingHorizontal: THEME.spacing.lg,
   },
   tabButton: {
     flex: 1,
     paddingVertical: THEME.spacing.md,
-    alignItems: 'center',
+    alignItems: "center",
     borderBottomWidth: 2,
-    borderBottomColor: 'transparent',
+    borderBottomColor: "transparent",
   },
   activeTab: {
     borderBottomColor: THEME.colors.primary[500],
@@ -209,17 +223,16 @@ const styles = StyleSheet.create({
   },
   emptyState: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     padding: THEME.spacing.xl,
   },
   emptyText: {
     marginTop: THEME.spacing.md,
     marginBottom: THEME.spacing.lg,
-    textAlign: 'center',
+    textAlign: "center",
   },
   searchButton: {
     marginTop: THEME.spacing.md,
   },
 });
-

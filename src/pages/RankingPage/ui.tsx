@@ -19,7 +19,7 @@ interface RankingUser {
 const mockRanking: RankingUser[] = [
   {
     id: "1",
-    nickname: "勉強マスター",
+    nickname: "こうき",
     level: 8,
     title: "伝説",
     experience: 750,
@@ -28,7 +28,7 @@ const mockRanking: RankingUser[] = [
   },
   {
     id: "2",
-    nickname: "課題キラー",
+    nickname: "たいが",
     level: 7,
     title: "マスター",
     experience: 650,
@@ -37,7 +37,7 @@ const mockRanking: RankingUser[] = [
   },
   {
     id: "3",
-    nickname: "提出王",
+    nickname: "堀ちゃん",
     level: 6,
     title: "達人",
     experience: 580,
@@ -274,4 +274,3 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
 });
-

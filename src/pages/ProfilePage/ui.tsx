@@ -43,7 +43,7 @@ export const ProfilePageUI: React.FC = () => {
         </CustomText>
 
         <CustomText variant="caption" color="tertiary">
-          情報学部 2年
+          理工学部 3回生
         </CustomText>
       </View>
 
@@ -224,4 +224,3 @@ const styles = StyleSheet.create({
     borderColor: THEME.colors.error,
   },
 });
-

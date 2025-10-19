@@ -1,6 +1,6 @@
-import React, { createContext, useContext, useState, ReactNode } from 'react';
-import { Ranking } from '../../../entities/Ranking/types';
-import { RankingModel } from '../../../entities/Ranking/model';
+import React, { createContext, ReactNode, useContext, useState } from "react";
+import { RankingModel } from "../../entities/Ranking/model";
+import { Ranking } from "../../entities/Ranking/types";
 
 interface RankingContextType {
   currentSemesterRanking: Ranking[];
@@ -17,8 +17,12 @@ interface RankingProviderProps {
   children: ReactNode;
 }
 
-export const RankingProvider: React.FC<RankingProviderProps> = ({ children }) => {
-  const [currentSemesterRanking, setCurrentSemesterRanking] = useState<Ranking[]>([]);
+export const RankingProvider: React.FC<RankingProviderProps> = ({
+  children,
+}) => {
+  const [currentSemesterRanking, setCurrentSemesterRanking] = useState<
+    Ranking[]
+  >([]);
   const [userRank, setUserRank] = useState<Ranking | null>(null);
 
   const updateRanking = () => {
@@ -26,37 +30,37 @@ export const RankingProvider: React.FC<RankingProviderProps> = ({ children }) =>
     // 実際の実装では、APIから最新のランキングデータを取得
     const mockRankings: Ranking[] = [
       {
-        id: '1',
-        userId: 'user1',
-        nickname: '勉強マスター',
+        id: "1",
+        userId: "user1",
+        nickname: "こうき",
         level: 8,
-        title: '伝説',
+        title: "伝説",
         experience: 750,
         submittedAssignments: 45,
         rank: 1,
-        semester: '2024春',
+        semester: "2024春",
       },
       {
-        id: '2',
-        userId: 'user2',
-        nickname: '課題キラー',
+        id: "2",
+        userId: "user2",
+        nickname: "たいが",
         level: 7,
-        title: 'マスター',
+        title: "マスター",
         experience: 650,
         submittedAssignments: 38,
         rank: 2,
-        semester: '2024春',
+        semester: "2024春",
       },
       {
-        id: '3',
-        userId: 'user3',
-        nickname: '提出王',
+        id: "3",
+        userId: "user3",
+        nickname: "堀ちゃん",
         level: 6,
-        title: '達人',
+        title: "達人",
         experience: 580,
         submittedAssignments: 32,
         rank: 3,
-        semester: '2024春',
+        semester: "2024春",
       },
     ];
 
@@ -65,7 +69,10 @@ export const RankingProvider: React.FC<RankingProviderProps> = ({ children }) =>
   };
 
   const getUserRank = (userId: string) => {
-    return currentSemesterRanking.find(ranking => ranking.userId === userId) || null;
+    return (
+      currentSemesterRanking.find((ranking) => ranking.userId === userId) ||
+      null
+    );
   };
 
   const getTopUsers = (limit: number) => {
@@ -73,7 +80,7 @@ export const RankingProvider: React.FC<RankingProviderProps> = ({ children }) =>
   };
 
   const getRankingByLevel = (level: number) => {
-    return currentSemesterRanking.filter(ranking => ranking.level === level);
+    return currentSemesterRanking.filter((ranking) => ranking.level === level);
   };
 
   const value: RankingContextType = {
@@ -86,17 +93,14 @@ export const RankingProvider: React.FC<RankingProviderProps> = ({ children }) =>
   };
 
   return (
-    <RankingContext.Provider value={value}>
-      {children}
-    </RankingContext.Provider>
+    <RankingContext.Provider value={value}>{children}</RankingContext.Provider>
   );
 };
 
 export const useRanking = () => {
   const context = useContext(RankingContext);
   if (context === undefined) {
-    throw new Error('useRanking must be used within a RankingProvider');
+    throw new Error("useRanking must be used within a RankingProvider");
   }
   return context;
 };
-

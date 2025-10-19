@@ -1,10 +1,10 @@
-import { useState, useEffect, useCallback } from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useCallback, useEffect, useState } from "react";
 
 const STORAGE_KEYS = {
-  AUTH_TOKEN: 'auth_token',
-  USER_DATA: 'user_data',
-  SETTINGS: 'settings',
+  AUTH_TOKEN: "auth_token",
+  USER_DATA: "user_data",
+  SETTINGS: "settings",
 } as const;
 
 export const useAuth = () => {
@@ -20,13 +20,13 @@ export const useAuth = () => {
     try {
       const token = await AsyncStorage.getItem(STORAGE_KEYS.AUTH_TOKEN);
       const userData = await AsyncStorage.getItem(STORAGE_KEYS.USER_DATA);
-      
+
       if (token && userData) {
         setUser(JSON.parse(userData));
         setIsAuthenticated(true);
       }
     } catch (error) {
-      console.error('Auth check failed:', error);
+      console.error("Auth check failed:", error);
     } finally {
       setLoading(false);
     }
@@ -36,24 +36,27 @@ export const useAuth = () => {
     try {
       // 実際のAPI呼び出しをここに実装
       const mockUser = {
-        id: '1',
+        id: "1",
         email,
-        nickname: 'テストユーザー',
-        department: '情報学部',
+        nickname: "テストユーザー",
+        department: "理工学部",
         grade: 2,
         level: 1,
         experience: 0,
-        title: '初心者',
+        title: "初心者",
       };
 
-      await AsyncStorage.setItem(STORAGE_KEYS.AUTH_TOKEN, 'mock_token');
-      await AsyncStorage.setItem(STORAGE_KEYS.USER_DATA, JSON.stringify(mockUser));
-      
+      await AsyncStorage.setItem(STORAGE_KEYS.AUTH_TOKEN, "mock_token");
+      await AsyncStorage.setItem(
+        STORAGE_KEYS.USER_DATA,
+        JSON.stringify(mockUser)
+      );
+
       setUser(mockUser);
       setIsAuthenticated(true);
       return { success: true };
     } catch (error) {
-      return { success: false, error: 'Login failed' };
+      return { success: false, error: "Login failed" };
     }
   }, []);
 
@@ -66,7 +69,7 @@ export const useAuth = () => {
       setUser(null);
       setIsAuthenticated(false);
     } catch (error) {
-      console.error('Logout failed:', error);
+      console.error("Logout failed:", error);
     }
   }, []);
 
@@ -96,7 +99,7 @@ export const useFetch = <T>(url: string, options?: RequestInit) => {
         setData(result);
         setError(null);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Unknown error');
+        setError(err instanceof Error ? err.message : "Unknown error");
         setData(null);
       } finally {
         setLoading(false);
@@ -124,4 +127,3 @@ export const useDebounce = <T>(value: T, delay: number): T => {
 
   return debouncedValue;
 };
-

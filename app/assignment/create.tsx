@@ -59,7 +59,7 @@ export default function AssignmentCreatePage() {
           label="締切日"
           value={formData.deadline}
           onChangeText={(text) => setFormData({ ...formData, deadline: text })}
-          placeholder="例: 2024-01-15"
+          placeholder="例: 2025-1-1"
         />
 
         <View style={styles.buttonContainer}>
