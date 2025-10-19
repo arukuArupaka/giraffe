@@ -5,15 +5,20 @@ import { THEME } from "../src/shared/styles/theme";
 export default function RootLayout() {
   return (
     <>
-      <StatusBar style="dark" backgroundColor={THEME.colors.background.primary} />
+      <StatusBar
+        style="dark"
+        backgroundColor={THEME.colors.background.primary}
+      />
       <Stack
         screenOptions={{
           headerStyle: {
-            backgroundColor: THEME.colors.background.primary,
+            backgroundColor: "#FFD900",
           },
           headerTintColor: THEME.colors.text.primary,
+          headerTitle: "ｼﾒｷﾘﾝ",
           headerTitleStyle: {
             fontWeight: THEME.fontWeight.semibold,
+            color: "#ffffff",
           },
         }}
       />

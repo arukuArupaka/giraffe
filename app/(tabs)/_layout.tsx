@@ -1,5 +1,5 @@
-import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
+import { Tabs } from "expo-router";
 import { THEME } from "../../src/shared/styles/theme";
 
 export default function TabLayout() {
@@ -19,13 +19,7 @@ export default function TabLayout() {
           fontSize: THEME.fontSize.xs,
           fontWeight: THEME.fontWeight.medium,
         },
-        headerStyle: {
-          backgroundColor: THEME.colors.background.primary,
-        },
-        headerTintColor: THEME.colors.text.primary,
-        headerTitleStyle: {
-          fontWeight: THEME.fontWeight.semibold,
-        },
+        headerShown: false, // ヘッダー全体を非表示にする
       }}
     >
       <Tabs.Screen
@@ -35,7 +29,6 @@ export default function TabLayout() {
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="home" size={size} color={color} />
           ),
-          headerTitle: "タスク無双 🦒",
         }}
       />
       <Tabs.Screen
@@ -45,7 +38,6 @@ export default function TabLayout() {
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="document-text" size={size} color={color} />
           ),
-          headerTitle: "課題管理",
         }}
       />
       <Tabs.Screen
@@ -55,7 +47,6 @@ export default function TabLayout() {
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="people" size={size} color={color} />
           ),
-          headerTitle: "友達",
         }}
       />
       <Tabs.Screen
@@ -65,7 +56,6 @@ export default function TabLayout() {
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="trophy" size={size} color={color} />
           ),
-          headerTitle: "ランキング",
         }}
       />
       <Tabs.Screen
@@ -75,10 +65,8 @@ export default function TabLayout() {
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="person" size={size} color={color} />
           ),
-          headerTitle: "プロフィール",
         }}
       />
     </Tabs>
   );
 }
-
