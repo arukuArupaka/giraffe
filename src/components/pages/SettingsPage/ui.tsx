@@ -2,10 +2,10 @@ import { THEME } from "@/src/constants/theme";
 import { NavigationService } from "@/src/repositories/navigation";
 import React from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
-import { Button } from "../../src/components/atoms/Button";
-import { CustomText } from "../../src/components/atoms/Text";
+import { Button } from "../../atoms/Button";
+import { CustomText } from "../../atoms/Text";
 
-export default function SettingsPage() {
+export const SettingsPageUI: React.FC = () => {
   const handleSaveSettings = () => {
     // 設定保存のロジック
     NavigationService.goBack();
@@ -85,7 +85,7 @@ export default function SettingsPage() {
       </View>
     </ScrollView>
   );
-}
+};
 
 const styles = StyleSheet.create({
   container: {

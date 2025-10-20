@@ -42,7 +42,7 @@ const mockAssignments: Assignment[] = [
   },
 ];
 
-export const AssignmentPageUI: React.FC = () => {
+export const AssignmentsPageUI: React.FC = () => {
   const [selectedFilter, setSelectedFilter] = useState<
     "all" | "pending" | "submitted"
   >("all");
