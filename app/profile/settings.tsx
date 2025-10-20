@@ -1,10 +1,9 @@
-import React from 'react';
-import { View, StyleSheet, ScrollView } from 'react-native';
-import { CustomText } from '../../src/widgets/atoms/Text';
-import { Button } from '../../src/widgets/atoms/Button';
-import { InputWithLabel } from '../../src/widgets/molecules/InputWithLabel';
-import { THEME } from '../../src/shared/styles/theme';
-import { NavigationService } from '../../src/shared/lib/navigation';
+import { THEME } from "@/src/constants/theme";
+import { NavigationService } from "@/src/repositories/navigation";
+import React from "react";
+import { ScrollView, StyleSheet, View } from "react-native";
+import { Button } from "../../src/components/atoms/Button";
+import { CustomText } from "../../src/components/atoms/Text";
 
 export default function SettingsPage() {
   const handleSaveSettings = () => {
@@ -14,7 +13,7 @@ export default function SettingsPage() {
 
   const handleLogout = () => {
     // ログアウトのロジック
-    NavigationService.navigate('/login');
+    NavigationService.navigate("/login");
   };
 
   return (
@@ -23,21 +22,21 @@ export default function SettingsPage() {
         <CustomText variant="h3" weight="semibold" style={styles.sectionTitle}>
           通知設定
         </CustomText>
-        
+
         <View style={styles.settingItem}>
           <CustomText variant="body">課題締切リマインダー</CustomText>
           <CustomText variant="caption" color="secondary">
             締切日の1日前に通知
           </CustomText>
         </View>
-        
+
         <View style={styles.settingItem}>
           <CustomText variant="body">友達の提出通知</CustomText>
           <CustomText variant="caption" color="secondary">
             友達が課題を提出した時に通知
           </CustomText>
         </View>
-        
+
         <View style={styles.settingItem}>
           <CustomText variant="body">レベルアップ通知</CustomText>
           <CustomText variant="caption" color="secondary">
@@ -50,14 +49,14 @@ export default function SettingsPage() {
         <CustomText variant="h3" weight="semibold" style={styles.sectionTitle}>
           プライバシー設定
         </CustomText>
-        
+
         <View style={styles.settingItem}>
           <CustomText variant="body">プロフィール公開</CustomText>
           <CustomText variant="caption" color="secondary">
             友達にプロフィールを公開
           </CustomText>
         </View>
-        
+
         <View style={styles.settingItem}>
           <CustomText variant="body">提出状況共有</CustomText>
           <CustomText variant="caption" color="secondary">
@@ -70,13 +69,13 @@ export default function SettingsPage() {
         <CustomText variant="h3" weight="semibold" style={styles.sectionTitle}>
           アカウント
         </CustomText>
-        
+
         <Button
           title="設定を保存"
           onPress={handleSaveSettings}
           style={styles.saveButton}
         />
-        
+
         <Button
           title="ログアウト"
           onPress={handleLogout}
@@ -115,4 +114,3 @@ const styles = StyleSheet.create({
     borderColor: THEME.colors.error,
   },
 });
-

@@ -1,6 +1,6 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { THEME } from "../src/shared/styles/theme";
+import { THEME } from "../src/constants/theme";
 
 export default function RootLayout() {
   return (

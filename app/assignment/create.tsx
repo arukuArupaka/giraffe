@@ -1,9 +1,9 @@
+import { InputWithLabel } from "@/src/components/molecules/InputWithLabel";
+import { THEME } from "@/src/constants/theme";
+import { NavigationService } from "@/src/repositories/navigation";
 import React, { useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
-import { NavigationService } from "../../src/shared/lib/navigation";
-import { THEME } from "../../src/shared/styles/theme";
-import { Button } from "../../src/widgets/atoms/Button";
-import { InputWithLabel } from "../../src/widgets/molecules/InputWithLabel";
+import { Button } from "../../src/components/atoms/Button";
 
 export default function AssignmentCreatePage() {
   const [formData, setFormData] = useState({

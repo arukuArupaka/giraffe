@@ -1,29 +1,29 @@
-import React from 'react';
-import { View, StyleSheet } from 'react-native';
-import { CustomText } from '../src/widgets/atoms/Text';
-import { Button } from '../src/widgets/atoms/Button';
-import { Icon } from '../src/widgets/atoms/Icon';
-import { THEME } from '../src/shared/styles/theme';
-import { router } from 'expo-router';
+import { router } from "expo-router";
+import React from "react";
+import { StyleSheet, View } from "react-native";
+import { Button } from "../src/components/atoms/Button";
+import { Icon } from "../src/components/atoms/Icon";
+import { CustomText } from "../src/components/atoms/Text";
+import { THEME } from "../src/constants/theme";
 
 export default function ErrorPage() {
   const handleGoHome = () => {
-    router.replace('/(tabs)');
+    router.replace("/(tabs)");
   };
 
   return (
     <View style={styles.container}>
       <Icon name="warning" size={64} color={THEME.colors.error} />
-      
+
       <CustomText variant="h2" weight="semibold" style={styles.title}>
         エラーが発生しました
       </CustomText>
-      
+
       <CustomText variant="body" color="secondary" style={styles.message}>
         申し訳ございません。予期しないエラーが発生しました。
         しばらく時間をおいてから再度お試しください。
       </CustomText>
-      
+
       <Button
         title="ホームに戻る"
         onPress={handleGoHome}
@@ -36,18 +36,18 @@ export default function ErrorPage() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     padding: THEME.spacing.xl,
     backgroundColor: THEME.colors.background.secondary,
   },
   title: {
     marginTop: THEME.spacing.lg,
     marginBottom: THEME.spacing.md,
-    textAlign: 'center',
+    textAlign: "center",
   },
   message: {
-    textAlign: 'center',
+    textAlign: "center",
     marginBottom: THEME.spacing.xl,
     lineHeight: 24,
   },
@@ -55,4 +55,3 @@ const styles = StyleSheet.create({
     minWidth: 200,
   },
 });
-

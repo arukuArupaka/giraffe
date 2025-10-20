@@ -1,6 +1,6 @@
+import { THEME } from "@/src/constants/theme";
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
-import { THEME } from "../../src/shared/styles/theme";
 
 export default function TabLayout() {
   return (
