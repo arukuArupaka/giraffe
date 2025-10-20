@@ -1,6 +1,6 @@
+import { UserModel } from "@/src/models/User/model";
+import { User } from "@/src/models/User/types";
 import React, { createContext, ReactNode, useContext, useState } from "react";
-import { UserModel } from "../../../models/User/model";
-import { User } from "../../../models/User/types";
 
 interface UserContextType {
   user: User | null;

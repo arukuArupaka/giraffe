@@ -1,4 +1,4 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export class StorageService {
   static async setItem(key: string, value: any): Promise<void> {
@@ -6,7 +6,7 @@ export class StorageService {
       const jsonValue = JSON.stringify(value);
       await AsyncStorage.setItem(key, jsonValue);
     } catch (error) {
-      console.error('Storage setItem error:', error);
+      console.error("Storage setItem error:", error);
       throw error;
     }
   }
@@ -16,7 +16,7 @@ export class StorageService {
       const jsonValue = await AsyncStorage.getItem(key);
       return jsonValue != null ? JSON.parse(jsonValue) : null;
     } catch (error) {
-      console.error('Storage getItem error:', error);
+      console.error("Storage getItem error:", error);
       return null;
     }
   }
@@ -25,7 +25,7 @@ export class StorageService {
     try {
       await AsyncStorage.removeItem(key);
     } catch (error) {
-      console.error('Storage removeItem error:', error);
+      console.error("Storage removeItem error:", error);
       throw error;
     }
   }
@@ -34,16 +34,18 @@ export class StorageService {
     try {
       await AsyncStorage.clear();
     } catch (error) {
-      console.error('Storage clear error:', error);
+      console.error("Storage clear error:", error);
       throw error;
     }
   }
 
-  static async multiGet(keys: string[]): Promise<[string, string | null][]> {
+  static async multiGet(
+    keys: string[]
+  ): Promise<readonly [string, string | null][]> {
     try {
       return await AsyncStorage.multiGet(keys);
     } catch (error) {
-      console.error('Storage multiGet error:', error);
+      console.error("Storage multiGet error:", error);
       throw error;
     }
   }
@@ -52,7 +54,7 @@ export class StorageService {
     try {
       await AsyncStorage.multiSet(keyValuePairs);
     } catch (error) {
-      console.error('Storage multiSet error:', error);
+      console.error("Storage multiSet error:", error);
       throw error;
     }
   }
@@ -61,9 +63,8 @@ export class StorageService {
     try {
       await AsyncStorage.multiRemove(keys);
     } catch (error) {
-      console.error('Storage multiRemove error:', error);
+      console.error("Storage multiRemove error:", error);
       throw error;
     }
   }
 }
-

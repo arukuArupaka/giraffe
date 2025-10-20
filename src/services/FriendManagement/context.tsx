@@ -1,6 +1,6 @@
+import { FriendModel } from "@/src/models/Friend/model";
+import { Friend } from "@/src/models/Friend/types";
 import React, { createContext, ReactNode, useContext, useState } from "react";
-import { FriendModel } from "../../../models/Friend/model";
-import { Friend } from "../../../models/Friend/types";
 
 interface FriendContextType {
   friends: Friend[];

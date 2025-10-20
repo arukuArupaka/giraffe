@@ -1,14 +1,21 @@
+import { THEME } from "@/src/constants/theme";
 import { Ionicons } from "@expo/vector-icons";
 import React from "react";
-import { StyleSheet, TouchableOpacity, ViewStyle } from "react-native";
-import { THEME } from "../../../constants/theme";
+import {
+  StyleProp,
+  StyleSheet,
+  TextStyle,
+  TouchableOpacity,
+  ViewStyle,
+} from "react-native";
 
 interface IconProps {
   name: keyof typeof Ionicons.glyphMap;
   size?: number;
   color?: string;
   onPress?: () => void;
-  style?: ViewStyle;
+  containerStyle?: StyleProp<ViewStyle>;
+  iconStyle?: StyleProp<TextStyle>;
 }
 
 export const Icon: React.FC<IconProps> = ({
@@ -16,21 +23,22 @@ export const Icon: React.FC<IconProps> = ({
   size = 24,
   color = THEME.colors.text.primary,
   onPress,
-  style,
+  containerStyle,
+  iconStyle,
 }) => {
   if (onPress) {
     return (
       <TouchableOpacity
-        style={[styles.touchable, style]}
+        style={[styles.touchable, containerStyle]}
         onPress={onPress}
         activeOpacity={0.7}
       >
-        <Ionicons name={name} size={size} color={color} />
+        <Ionicons name={name} size={size} color={color} style={iconStyle} />
       </TouchableOpacity>
     );
   }
 
-  return <Ionicons name={name} size={size} color={color} style={style} />;
+  return <Ionicons name={name} size={size} color={color} style={iconStyle} />;
 };
 
 const styles = StyleSheet.create({

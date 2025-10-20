@@ -1,6 +1,6 @@
+import { MessageModel } from "@/src/models/Message/model";
+import { Notification } from "@/src/models/Message/types";
 import React, { createContext, ReactNode, useContext, useState } from "react";
-import { MessageModel } from "../../../models/Message/model";
-import { Notification } from "../../../models/Message/types";
 
 interface NotificationContextType {
   notifications: Notification[];
