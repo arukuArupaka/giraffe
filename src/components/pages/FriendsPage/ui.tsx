@@ -1,11 +1,18 @@
 import { Button } from "@/src/components/atoms/Button";
 import { UserCardMinimal } from "@/src/components/molecules/UserCardMinimal";
 import React, { useState } from "react";
-import { FlatList, StyleSheet, TouchableOpacity, View } from "react-native";
+import {
+  FlatList,
+  ImageSourcePropType,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { THEME } from "../../../constants/theme";
 import { NavigationService } from "../../../repositories/navigation";
 import { Icon } from "../../atoms/Icon";
 import { CustomText } from "../../atoms/Text";
+import { getUserAvatar } from "@/src/constants/userAvatars";
 
 interface Friend {
   id: string;
@@ -14,7 +21,7 @@ interface Friend {
   title: string;
   department: string;
   grade: number;
-  avatar?: string;
+  avatar?: string | ImageSourcePropType;
   recentActivity: string;
 }
 
@@ -26,6 +33,7 @@ const mockFriends: Friend[] = [
     title: "伝説",
     department: "理工学部",
     grade: 3,
+    avatar: getUserAvatar("1"),
     recentActivity: "データベース課題を提出",
   },
   {
@@ -35,6 +43,7 @@ const mockFriends: Friend[] = [
     title: "マスター",
     department: "理工学部",
     grade: 2,
+    avatar: getUserAvatar("2"),
     recentActivity: "アルゴリズム課題を提出",
   },
   {
@@ -44,6 +53,7 @@ const mockFriends: Friend[] = [
     title: "達人",
     department: "理工学部",
     grade: 3,
+    avatar: getUserAvatar("3"),
     recentActivity: "Web開発課題を提出",
   },
 ];
