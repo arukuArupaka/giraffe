@@ -1,9 +1,17 @@
 import React, { useState } from "react";
-import { FlatList, StyleSheet, TouchableOpacity, View } from "react-native";
+import {
+  FlatList,
+  Image,
+  ImageSourcePropType,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { THEME } from "../../../constants/theme";
 import { NavigationService } from "../../../repositories/navigation";
 import { Icon } from "../../atoms/Icon";
 import { CustomText } from "../../atoms/Text";
+import { getUserAvatar } from "@/src/constants/userAvatars";
 
 interface RankingUser {
   id: string;
@@ -13,7 +21,7 @@ interface RankingUser {
   experience: number;
   submittedAssignments: number;
   rank: number;
-  avatar?: string;
+  avatar?: string | ImageSourcePropType;
 }
 
 const mockRanking: RankingUser[] = [
@@ -25,6 +33,7 @@ const mockRanking: RankingUser[] = [
     experience: 750,
     submittedAssignments: 45,
     rank: 1,
+    avatar: getUserAvatar("1"),
   },
   {
     id: "2",
@@ -34,6 +43,7 @@ const mockRanking: RankingUser[] = [
     experience: 650,
     submittedAssignments: 38,
     rank: 2,
+    avatar: getUserAvatar("2"),
   },
   {
     id: "3",
@@ -43,6 +53,7 @@ const mockRanking: RankingUser[] = [
     experience: 580,
     submittedAssignments: 32,
     rank: 3,
+    avatar: getUserAvatar("3"),
   },
   {
     id: "4",
@@ -52,8 +63,44 @@ const mockRanking: RankingUser[] = [
     experience: 450,
     submittedAssignments: 23,
     rank: 4,
+    avatar: getUserAvatar("4"),
   },
 ];
+
+const resolveAvatarSource = (
+  avatar?: string | ImageSourcePropType
+): ImageSourcePropType | undefined => {
+  if (!avatar) {
+    return undefined;
+  }
+
+  return typeof avatar === "string" ? { uri: avatar } : avatar;
+};
+
+const renderAvatar = (
+  avatar: string | ImageSourcePropType | undefined,
+  nickname: string,
+  size: number = 48
+) => {
+  const avatarSource = resolveAvatarSource(avatar);
+  const dimensionStyle = {
+    width: size,
+    height: size,
+    borderRadius: size / 2,
+  };
+
+  if (avatarSource) {
+    return <Image source={avatarSource} style={[styles.avatar, dimensionStyle]} />;
+  }
+
+  return (
+    <View style={[styles.avatarPlaceholder, dimensionStyle]}>
+      <CustomText variant={size > 48 ? "h2" : "h3"} color="inverse">
+        {nickname.charAt(0).toUpperCase()}
+      </CustomText>
+    </View>
+  );
+};
 
 export const RankingPageUI: React.FC = () => {
   const [selectedPeriod, setSelectedPeriod] = useState<"current" | "all">(
@@ -94,13 +141,16 @@ export const RankingPageUI: React.FC = () => {
         )}
       </View>
 
-      <View style={styles.userInfo}>
-        <CustomText variant="body" weight="medium">
-          {item.nickname}
-        </CustomText>
-        <CustomText variant="caption" color="secondary">
-          Lv.{item.level} {item.title}
-        </CustomText>
+      <View style={styles.userSection}>
+        {renderAvatar(item.avatar, item.nickname)}
+        <View style={styles.userInfo}>
+          <CustomText variant="body" weight="medium">
+            {item.nickname}
+          </CustomText>
+          <CustomText variant="caption" color="secondary">
+            Lv.{item.level} {item.title}
+          </CustomText>
+        </View>
       </View>
 
       <View style={styles.statsContainer}>
@@ -174,17 +224,20 @@ export const RankingPageUI: React.FC = () => {
             あなたの順位
           </CustomText>
           <View style={styles.currentUserInfo}>
-            <CustomText variant="h2" weight="bold" color="primary">
-              #{currentUser.rank}
-            </CustomText>
-            <View style={styles.currentUserStats}>
-              <CustomText variant="body" weight="medium">
-                Lv.{currentUser.level} {currentUser.title}
+            {renderAvatar(currentUser.avatar, currentUser.nickname, 56)}
+            <View>
+              <CustomText variant="h2" weight="bold" color="primary">
+                #{currentUser.rank}
               </CustomText>
-              <CustomText variant="caption" color="secondary">
-                経験値: {currentUser.experience} | 提出数:{" "}
-                {currentUser.submittedAssignments}
-              </CustomText>
+              <View style={styles.currentUserStats}>
+                <CustomText variant="body" weight="medium">
+                  Lv.{currentUser.level} {currentUser.title}
+                </CustomText>
+                <CustomText variant="caption" color="secondary">
+                  経験値: {currentUser.experience} | 提出数:{" "}
+                  {currentUser.submittedAssignments}
+                </CustomText>
+              </View>
             </View>
           </View>
         </View>
@@ -232,11 +285,13 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   currentUserInfo: {
+    flexDirection: "row",
     alignItems: "center",
+    gap: THEME.spacing.md,
   },
   currentUserStats: {
-    alignItems: "center",
-    marginTop: THEME.spacing.sm,
+    alignItems: "flex-start",
+    marginTop: THEME.spacing.xs,
   },
   listContainer: {
     padding: THEME.spacing.lg,
@@ -262,6 +317,26 @@ const styles = StyleSheet.create({
   },
   rankNumber: {
     color: THEME.colors.text.secondary,
+  },
+  userSection: {
+    flexDirection: "row",
+    alignItems: "center",
+    flex: 1,
+  },
+  avatar: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    marginRight: THEME.spacing.md,
+  },
+  avatarPlaceholder: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: THEME.colors.primary[500],
+    alignItems: "center",
+    justifyContent: "center",
+    marginRight: THEME.spacing.md,
   },
   userInfo: {
     flex: 1,

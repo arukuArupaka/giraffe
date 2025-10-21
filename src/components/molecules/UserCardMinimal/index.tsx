@@ -1,5 +1,11 @@
 import React from "react";
-import { Image, StyleSheet, TouchableOpacity, View } from "react-native";
+import {
+  Image,
+  ImageSourcePropType,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { THEME } from "../../../constants/theme";
 import { CustomText } from "../../atoms/Text";
 
@@ -7,7 +13,7 @@ interface UserCardMinimalProps {
   user: {
     id: string;
     nickname: string;
-    avatar?: string;
+    avatar?: string | ImageSourcePropType;
     level: number;
     title: string;
     department?: string;
@@ -18,6 +24,16 @@ interface UserCardMinimalProps {
   showDepartment?: boolean;
 }
 
+const resolveAvatarSource = (
+  avatar?: string | ImageSourcePropType
+): ImageSourcePropType | undefined => {
+  if (!avatar) {
+    return undefined;
+  }
+
+  return typeof avatar === "string" ? { uri: avatar } : avatar;
+};
+
 export const UserCardMinimal: React.FC<UserCardMinimalProps> = ({
   user,
   onPress,
@@ -25,6 +41,7 @@ export const UserCardMinimal: React.FC<UserCardMinimalProps> = ({
   showDepartment = false,
 }) => {
   const CardComponent = onPress ? TouchableOpacity : View;
+  const avatarSource = resolveAvatarSource(user.avatar);
 
   return (
     <CardComponent
@@ -33,8 +50,8 @@ export const UserCardMinimal: React.FC<UserCardMinimalProps> = ({
       activeOpacity={onPress ? 0.7 : 1}
     >
       <View style={styles.avatarContainer}>
-        {user.avatar ? (
-          <Image source={{ uri: user.avatar }} style={styles.avatar} />
+        {avatarSource ? (
+          <Image source={avatarSource} style={styles.avatar} />
         ) : (
           <View style={styles.avatarPlaceholder}>
             <CustomText variant="h3" color="inverse">
