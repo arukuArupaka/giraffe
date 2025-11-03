@@ -1,5 +1,5 @@
 import React from "react";
-import { ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
+import { Image, ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
 import { THEME } from "../../../constants/theme";
 import { NavigationService } from "../../../repositories/navigation";
 import { Icon } from "../../atoms/Icon";
@@ -24,38 +24,31 @@ export const HomePageUI: React.FC = () => {
 
   return (
     <ScrollView style={styles.container}>
-      <View style={styles.statsContainer}>
-        <View style={styles.statCard}>
-          <CustomText variant="h2" color="primary">
-            Lv.5
+      {/* ステータスカード */}
+      <View style={styles.statusCard}>
+        <Image
+          source={require("../../../../assets/images/giraffe.png")} // ←ここを自分の画像パスに変更
+          style={styles.avatar}
+        />
+        <View style={styles.statusTextContainer}>
+          <CustomText variant="body" weight="medium" style={styles.nameText}>
+            ひでと
           </CustomText>
-          <CustomText variant="caption" color="secondary">
-            現在のレベル
+          <CustomText variant="body" style={styles.statusText}>
+            Lv：5
           </CustomText>
-        </View>
-        <View style={styles.statCard}>
-          <CustomText variant="h2" color="secondary">
-            450
+          <CustomText variant="body" style={styles.statusText}>
+            経験値：450
           </CustomText>
-          <CustomText variant="caption" color="secondary">
-            経験値
-          </CustomText>
-        </View>
-        <View style={styles.statCard}>
-          <CustomText variant="h2" color="success">
-            23
-          </CustomText>
-          <CustomText variant="caption" color="secondary">
-            提出済み
+          <CustomText variant="body" style={styles.submittedText}>
+            提出済み：<CustomText style={styles.greenText}>23</CustomText>
           </CustomText>
         </View>
       </View>
 
+      {/* クイックアクション (変更なし) */}
       <View style={styles.quickActions}>
-        <TouchableOpacity
-          style={styles.actionCard}
-          onPress={handleAddAssignment}
-        >
+        <TouchableOpacity style={styles.actionCard} onPress={handleAddAssignment}>
           <Icon name="add-circle" size={32} color={THEME.colors.primary[500]} />
           <View style={styles.actionContent}>
             <CustomText variant="body" weight="medium">
@@ -65,22 +58,11 @@ export const HomePageUI: React.FC = () => {
               新しい課題を登録
             </CustomText>
           </View>
-          <Icon
-            name="chevron-forward"
-            size={20}
-            color={THEME.colors.text.tertiary}
-          />
+          <Icon name="chevron-forward" size={20} color={THEME.colors.text.tertiary} />
         </TouchableOpacity>
 
-        <TouchableOpacity
-          style={styles.actionCard}
-          onPress={handleViewAssignments}
-        >
-          <Icon
-            name="document-text"
-            size={32}
-            color={THEME.colors.secondary[500]}
-          />
+        <TouchableOpacity style={styles.actionCard} onPress={handleViewAssignments}>
+          <Icon name="document-text" size={32} color={THEME.colors.secondary[500]} />
           <View style={styles.actionContent}>
             <CustomText variant="body" weight="medium">
               課題一覧
@@ -89,11 +71,7 @@ export const HomePageUI: React.FC = () => {
               すべての課題を確認
             </CustomText>
           </View>
-          <Icon
-            name="chevron-forward"
-            size={20}
-            color={THEME.colors.text.tertiary}
-          />
+          <Icon name="chevron-forward" size={20} color={THEME.colors.text.tertiary} />
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.actionCard} onPress={handleViewFriends}>
@@ -106,11 +84,7 @@ export const HomePageUI: React.FC = () => {
               友達の状況を確認
             </CustomText>
           </View>
-          <Icon
-            name="chevron-forward"
-            size={20}
-            color={THEME.colors.text.tertiary}
-          />
+          <Icon name="chevron-forward" size={20} color={THEME.colors.text.tertiary} />
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.actionCard} onPress={handleViewRanking}>
@@ -123,11 +97,7 @@ export const HomePageUI: React.FC = () => {
               順位を確認
             </CustomText>
           </View>
-          <Icon
-            name="chevron-forward"
-            size={20}
-            color={THEME.colors.text.tertiary}
-          />
+          <Icon name="chevron-forward" size={20} color={THEME.colors.text.tertiary} />
         </TouchableOpacity>
       </View>
     </ScrollView>
@@ -139,19 +109,50 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: THEME.colors.background.secondary,
   },
-  statsContainer: {
+  /** ステータスカード */
+  statusCard: {
     flexDirection: "row",
-    padding: THEME.spacing.lg,
-    justifyContent: "space-around",
-  },
-  statCard: {
     alignItems: "center",
-    backgroundColor: THEME.colors.background.primary,
-    padding: THEME.spacing.md,
-    borderRadius: THEME.borderRadius.lg,
-    minWidth: 80,
-    ...THEME.shadows.sm,
+    backgroundColor: "#222", // 黒背景
+    borderRadius: 16, // ★ 変更: 角丸を大きく
+    borderWidth: 3, // ★ 変更: 枠線を太く
+    borderColor: "#fff", // 白い枠線
+    padding: 12, // ★ 変更: パディングを縮小
+    margin: 16,
+    shadowColor: "#000",
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 3,
+    alignSelf: "center", // 中央寄せ
   },
+  avatar: {
+    width: 60,
+    height: 60,
+    resizeMode: "contain",
+    marginRight: 12, // ★ 変更: テキストとの隙間を縮小
+  },
+  statusTextContainer: {
+    // flex: 1 はなし (コンテンツ幅に合わせる)
+  },
+  nameText: {
+    fontSize: 16,
+    color: "#fff",
+    marginBottom: 2, // ★ 変更: 隙間を縮小
+  },
+  statusText: {
+    color: "#fff",
+    fontSize: 14,
+    marginBottom: 2, // 隙間
+  },
+  submittedText: {
+    color: "#fff",
+    fontSize: 14,
+  },
+  greenText: {
+    color: "#23c02f", // ★ 変更: 参考画像に近い緑色
+  },
+
+  /** クイックアクション以下は従来通り */
   quickActions: {
     padding: THEME.spacing.lg,
   },
