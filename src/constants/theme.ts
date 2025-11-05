@@ -4,6 +4,7 @@ export const THEME = {
   colors: COLORS,
 
   spacing: {
+    xxs: 2,
     xs: 4,
     sm: 8,
     md: 16,
@@ -21,6 +22,7 @@ export const THEME = {
   },
 
   fontSize: {
+    xxs: 8.6,
     xs: 12,
     sm: 14,
     md: 16,
@@ -94,4 +96,3 @@ export const THEME = {
     },
   },
 } as const;
-

@@ -4,7 +4,7 @@ import { THEME } from "../../../constants/theme";
 
 interface TextProps {
   children: React.ReactNode;
-  variant?: "h1" | "h2" | "h3" | "body" | "caption" | "label";
+  variant?: "h1" | "h2" | "h3" | "body" | "caption" | "label" | "xxs";
   color?:
     | "primary"
     | "secondary"
@@ -61,6 +61,10 @@ const styles = StyleSheet.create({
   body: {
     fontSize: THEME.fontSize.md,
     lineHeight: 24,
+  },
+  xxs: {
+    fontSize: THEME.fontSize.xxs,
+    lineHeight: 12,
   },
   caption: {
     fontSize: THEME.fontSize.sm,

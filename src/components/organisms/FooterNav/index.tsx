@@ -20,7 +20,7 @@ const tabs: TabItem[] = [
   { id: "assignments", label: "課題", icon: "document-text" },
   { id: "friends", label: "友達", icon: "people" },
   { id: "ranking", label: "順位", icon: "trophy" },
-  { id: "profile", label: "プロフ", icon: "person" },
+  { id: "profile", label: "プロフィール", icon: "person" },
 ];
 
 export const FooterNav: React.FC<FooterNavProps> = ({
@@ -53,6 +53,7 @@ export const FooterNav: React.FC<FooterNavProps> = ({
               style={StyleSheet.flatten([
                 styles.tabLabel,
                 isActive && styles.activeTabLabel,
+                tab.id === "profile" && styles.profileLabel,
               ])}
             >
               {tab.label}
@@ -80,6 +81,10 @@ const styles = StyleSheet.create({
   },
   tabLabel: {
     marginTop: THEME.spacing.xs,
+  },
+  profileLabel: {
+    fontSize: THEME.fontSize.xxs,
+    fontWeight: THEME.fontWeight.semibold,
   },
   activeTabLabel: {
     color: THEME.colors.primary[500],
