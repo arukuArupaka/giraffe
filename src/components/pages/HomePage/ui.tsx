@@ -27,7 +27,7 @@ export const HomePageUI: React.FC = () => {
       {/* ステータスカード */}
       <View style={styles.statusCard}>
         <Image
-          source={require("../../../../assets/images/giraffe.png")} // ←ここを自分の画像パスに変更
+          source={require("../../../../assets/images/giraffe.png")} 
           style={styles.avatar}
         />
         <View style={styles.statusTextContainer}>

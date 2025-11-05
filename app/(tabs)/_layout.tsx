@@ -8,11 +8,11 @@ export default function TabsLayout() {
   const router = useRouter();
   const pathname = usePathname();
 
+  // デバッグ: このレイアウトが使われていることを確認
+  console.log("🔵 Custom TabsLayout is rendering!");
+
   const handleTabPress = (tabId: string) => {
     switch (tabId) {
-      case "home":
-        router.push("/");
-        break;
       case "assignments":
         router.push("/assignments");
         break;
@@ -33,14 +33,15 @@ export default function TabsLayout() {
     }
   };
 
-  let activeTab = "home";
+  let activeTab = "assignments";
   if (pathname.startsWith("/friends")) activeTab = "friends";
   if (pathname.startsWith("/ranking")) activeTab = "ranking";
   if (pathname.startsWith("/profile")) activeTab = "profile";
 
   if (pathname.startsWith("/assignments") || pathname.startsWith("/assignment"))
     activeTab = "assignments";
-  if (pathname === "/") activeTab = "home";
+  // ルート('/')や'(tabs)'直下のときも課題タブをアクティブ扱いにする
+  if (pathname === "/" || pathname === "/(tabs)" ) activeTab = "assignments";
   return (
     <View style={styles.container}>
       <Slot />
@@ -52,5 +53,8 @@ export default function TabsLayout() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    // Expo Router の自動生成 Tabs を完全にオーバーライド
+    position: 'relative',
+    zIndex: 999,
   },
 });
