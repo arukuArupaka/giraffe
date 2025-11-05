@@ -15,7 +15,7 @@ export default function RootLayout() {
             backgroundColor: "#FFD900",
           },
           headerTintColor: THEME.colors.text.primary,
-          headerTitle: "ｼﾒｷﾘﾝ",
+          headerTitle: "しめきりん",
           headerTitleStyle: {
             fontWeight: THEME.fontWeight.semibold,
             color: "#ffffff",

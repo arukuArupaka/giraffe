@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, TouchableOpacity, View } from "react-native";
+import { Dimensions, StyleSheet, TouchableOpacity, View } from "react-native";
 import { THEME } from "../../../constants/theme";
 import { Icon } from "../../atoms/Icon";
 import { CustomText } from "../../atoms/Text";
@@ -19,8 +19,8 @@ const tabs: TabItem[] = [
   { id: "home", label: "ホーム", icon: "home" },
   { id: "assignments", label: "課題", icon: "document-text" },
   { id: "friends", label: "友達", icon: "people" },
-  { id: "ranking", label: "ランキング", icon: "trophy" },
-  { id: "profile", label: "プロフィール", icon: "person" },
+  { id: "ranking", label: "順位", icon: "trophy" },
+  { id: "profile", label: "プロフ", icon: "person" },
 ];
 
 export const FooterNav: React.FC<FooterNavProps> = ({
@@ -67,15 +67,16 @@ export const FooterNav: React.FC<FooterNavProps> = ({
 const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
-    backgroundColor: THEME.colors.background.primary,
-    borderTopWidth: 1,
+    backgroundColor: THEME.colors.background.secondary,
+    borderTopWidth: Dimensions.get("window").width >= 758 ? 0 : 1, ///要確認
     borderTopColor: THEME.colors.border.primary,
-    paddingBottom: THEME.spacing.sm,
+    paddingBottom: THEME.spacing.md,
   },
   tab: {
     flex: 1,
     alignItems: "center",
     paddingVertical: THEME.spacing.sm,
+    paddingHorizontal: THEME.spacing.md,
   },
   tabLabel: {
     marginTop: THEME.spacing.xs,
