@@ -1,72 +1,56 @@
-import { THEME } from "@/src/constants/theme";
-import { Ionicons } from "@expo/vector-icons";
-import { Tabs } from "expo-router";
+import { Slot, usePathname, useRouter } from "expo-router";
+import React from "react";
+import { StyleSheet, View } from "react-native";
 
-export default function TabLayout() {
+import { FooterNav } from "@/src/components/organisms/FooterNav";
+
+export default function TabsLayout() {
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const handleTabPress = (tabId: string) => {
+    switch (tabId) {
+      case "home":
+        router.push("/");
+        break;
+      case "assignments":
+        router.push("/assignments");
+        break;
+      case "friends":
+        router.push("/friends");
+        break;
+      case "ranking":
+        router.push("/ranking");
+        break;
+      case "profile":
+        router.push("/profile");
+        break;
+      case "return":
+        router.back();
+        break;
+      default:
+        console.warn("Unknown tab ID:", tabId);
+    }
+  };
+
+  let activeTab = "home";
+  if (pathname.startsWith("/friends")) activeTab = "friends";
+  if (pathname.startsWith("/ranking")) activeTab = "ranking";
+  if (pathname.startsWith("/profile")) activeTab = "profile";
+
+  if (pathname.startsWith("/assignments") || pathname.startsWith("/assignment"))
+    activeTab = "assignments";
+  if (pathname === "/") activeTab = "home";
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: THEME.colors.primary[500],
-        tabBarInactiveTintColor: THEME.colors.text.tertiary,
-        tabBarStyle: {
-          backgroundColor: THEME.colors.background.primary,
-          borderTopColor: THEME.colors.border.primary,
-          height: 60,
-          paddingBottom: 8,
-          paddingTop: 8,
-        },
-        tabBarLabelStyle: {
-          fontSize: THEME.fontSize.xs,
-          fontWeight: THEME.fontWeight.medium,
-        },
-        headerShown: false, // ヘッダー全体を非表示にする
-      }}
-    >
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: "ホーム",
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="home" size={size} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="assignments"
-        options={{
-          title: "課題",
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="document-text" size={size} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="friends"
-        options={{
-          title: "友達",
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="people" size={size} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="ranking"
-        options={{
-          title: "ランキング",
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="trophy" size={size} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="profile"
-        options={{
-          title: "プロフィール",
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="person" size={size} color={color} />
-          ),
-        }}
-      />
-    </Tabs>
+    <View style={styles.container}>
+      <Slot />
+      <FooterNav activeTab={activeTab} onTabPress={handleTabPress} />
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+});
