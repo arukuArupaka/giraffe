@@ -1,17 +1,17 @@
+import { getUserAvatar } from "@/src/constants/userAvatars";
 import React, { useState } from "react";
 import {
-  FlatList,
-  Image,
-  ImageSourcePropType,
-  StyleSheet,
-  TouchableOpacity,
-  View,
+    FlatList,
+    Image,
+    ImageSourcePropType,
+    StyleSheet,
+    TouchableOpacity,
+    View,
 } from "react-native";
 import { THEME } from "../../../constants/theme";
 import { NavigationService } from "../../../repositories/navigation";
 import { Icon } from "../../atoms/Icon";
 import { CustomText } from "../../atoms/Text";
-import { getUserAvatar } from "@/src/constants/userAvatars";
 
 interface RankingUser {
   id: string;
@@ -118,6 +118,7 @@ export const RankingPageUI: React.FC = () => {
         item.nickname === "あなた" && styles.currentUserCard,
       ]}
       onPress={() => handleUserPress(item.id)}
+      activeOpacity={0.6}
     >
       <View style={styles.rankContainer}>
         {item.rank <= 3 ? (
@@ -300,15 +301,24 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     backgroundColor: THEME.colors.background.primary,
-    padding: THEME.spacing.md,
-    borderRadius: THEME.borderRadius.lg,
-    marginBottom: THEME.spacing.sm,
-    ...THEME.shadows.sm,
+    padding: THEME.spacing.md + 4,
+    borderRadius: 16,
+    marginBottom: THEME.spacing.md,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 3,
+    },
+    shadowOpacity: 0.15,
+    shadowRadius: 6,
+    elevation: 5,
+    borderWidth: 1,
+    borderColor: THEME.colors.border.primary,
   },
   currentUserCard: {
     backgroundColor: THEME.colors.primary[50],
-    borderWidth: 1,
-    borderColor: THEME.colors.primary[200],
+    borderWidth: 2,
+    borderColor: THEME.colors.primary[400],
   },
   rankContainer: {
     width: 40,
