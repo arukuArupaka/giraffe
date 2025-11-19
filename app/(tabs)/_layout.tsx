@@ -1,6 +1,6 @@
 import { Slot, usePathname, useRouter } from "expo-router";
-import React from "react";
-import { StyleSheet } from "react-native";
+import React, { useEffect, useRef } from "react";
+import { AppState, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { FooterNav } from "@/src/components/organisms/FooterNav";
@@ -8,6 +8,24 @@ import { FooterNav } from "@/src/components/organisms/FooterNav";
 export default function TabsLayout() {
   const router = useRouter();
   const pathname = usePathname();
+  const appState = useRef(AppState.currentState);
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', nextAppState => {
+      if (
+        appState.current.match(/inactive|background/) &&
+        nextAppState === 'active'
+      ) {
+        // タスク復帰時の処理
+        console.log('🔄 App has come to the foreground!');
+      }
+      appState.current = nextAppState;
+    });
+
+    return () => {
+      subscription.remove();
+    };
+  }, []);
 
   const handleTabPress = (tabId: string) => {
     switch (tabId) {
@@ -51,6 +69,7 @@ export default function TabsLayout() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: "#ffffff",
     // Expo Router の自動生成 Tabs を完全にオーバーライド
     position: "relative",
     zIndex: 999,
