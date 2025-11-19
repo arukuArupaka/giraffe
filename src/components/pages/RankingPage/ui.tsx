@@ -180,9 +180,6 @@ export const RankingPageUI: React.FC = () => {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <CustomText variant="h2" weight="semibold">
-          ランキング
-        </CustomText>
         <View style={styles.periodSelector}>
           <TouchableOpacity
             style={[
