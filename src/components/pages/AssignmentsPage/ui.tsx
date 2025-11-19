@@ -3,7 +3,13 @@ import { CustomText } from "@/src/components/atoms/Text";
 import { THEME } from "@/src/constants/theme";
 import { NavigationService } from "@/src/repositories/navigation";
 import React, { useState } from "react";
-import { FlatList, Image, StyleSheet, TouchableOpacity, View } from "react-native";
+import {
+  FlatList,
+  Image,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
 interface Assignment {
   id: string;
@@ -112,9 +118,6 @@ export const AssignmentsPageUI: React.FC = () => {
 
   return (
     <View style={styles.container}>
-      <View style={styles.header}>
-      </View>
-
       {/* ステータスカード */}
       <View style={styles.statusCard}>
         <View style={styles.statusCardInner}>
@@ -147,10 +150,17 @@ export const AssignmentsPageUI: React.FC = () => {
       </View>
 
       {/* 課題追加ボタン */}
-      <TouchableOpacity style={styles.addAssignmentCard} onPress={handleAddAssignment}>
+      <TouchableOpacity
+        style={styles.addAssignmentCard}
+        onPress={handleAddAssignment}
+      >
         <Icon name="add-circle" size={32} color="#fff" />
         <View style={styles.addAssignmentContent}>
-          <CustomText variant="body" weight="medium" style={styles.addAssignmentTitle}>
+          <CustomText
+            variant="body"
+            weight="medium"
+            style={styles.addAssignmentTitle}
+          >
             課題を追加
           </CustomText>
           <CustomText variant="caption" style={styles.addAssignmentSubtitle}>
@@ -221,13 +231,6 @@ export const AssignmentsPageUI: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: THEME.colors.background.secondary,
-  },
-  header: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    padding: THEME.spacing.lg,
     backgroundColor: THEME.colors.background.primary,
   },
   addButton: {
@@ -241,7 +244,6 @@ const styles = StyleSheet.create({
     borderColor: "#fff",
     padding: 15,
     marginHorizontal: 16,
-    marginTop: 0,
     marginBottom: 8,
     shadowColor: "#000",
     shadowOpacity: 0.25,
@@ -255,7 +257,7 @@ const styles = StyleSheet.create({
   },
   avatarContainer: {
     alignItems: "center",
-    marginRight:55,
+    marginRight: 55,
   },
   avatarCircle: {
     width: 80,
