@@ -3,11 +3,11 @@ import { UserCardMinimal } from "@/src/components/molecules/UserCardMinimal";
 import { getUserAvatar } from "@/src/constants/userAvatars";
 import React, { useState } from "react";
 import {
-  FlatList,
-  ImageSourcePropType,
-  StyleSheet,
-  TouchableOpacity,
-  View,
+    FlatList,
+    ImageSourcePropType,
+    StyleSheet,
+    TouchableOpacity,
+    View,
 } from "react-native";
 import { THEME } from "../../../constants/theme";
 import { NavigationService } from "../../../repositories/navigation";
@@ -135,9 +135,6 @@ export const FriendsPageUI: React.FC = () => {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <CustomText variant="h2" weight="semibold">
-          友達
-        </CustomText>
         <Button
           title="追加"
           onPress={handleAddFriend}

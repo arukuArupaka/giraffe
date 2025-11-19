@@ -113,9 +113,6 @@ export const AssignmentsPageUI: React.FC = () => {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <CustomText variant="h2" weight="semibold">
-          課題管理
-        </CustomText>
       </View>
 
       {/* ステータスカード */}
@@ -242,10 +239,10 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 3,
     borderColor: "#fff",
-    padding: 20,
+    padding: 15,
     marginHorizontal: 16,
-    marginTop: 16,
-    marginBottom: 12,
+    marginTop: 0,
+    marginBottom: 8,
     shadowColor: "#000",
     shadowOpacity: 0.25,
     shadowRadius: 4,
@@ -314,7 +311,7 @@ const styles = StyleSheet.create({
     borderColor: "#fff",
     padding: 16,
     marginHorizontal: 16,
-    marginBottom: 16,
+    marginBottom: 8,
     shadowColor: "#000",
     shadowOpacity: 0.25,
     shadowRadius: 4,
@@ -335,7 +332,8 @@ const styles = StyleSheet.create({
   },
   filterContainer: {
     flexDirection: "row",
-    padding: THEME.spacing.lg,
+    paddingVertical: THEME.spacing.sm,
+    paddingHorizontal: THEME.spacing.lg,
     gap: THEME.spacing.sm,
   },
   filterButton: {
@@ -351,7 +349,9 @@ const styles = StyleSheet.create({
     borderColor: THEME.colors.primary[500],
   },
   listContainer: {
-    padding: THEME.spacing.lg,
+    paddingHorizontal: THEME.spacing.lg,
+    paddingTop: THEME.spacing.sm,
+    paddingBottom: THEME.spacing.lg,
   },
   assignmentCard: {
     backgroundColor: THEME.colors.background.primary,
