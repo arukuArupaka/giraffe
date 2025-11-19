@@ -1,5 +1,6 @@
 import React from "react";
 import { Dimensions, StyleSheet, TouchableOpacity, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { THEME } from "../../../constants/theme";
 import { Icon } from "../../atoms/Icon";
 import { CustomText } from "../../atoms/Text";
@@ -26,8 +27,10 @@ export const FooterNav: React.FC<FooterNavProps> = ({
   activeTab,
   onTabPress,
 }) => {
+  const insets = useSafeAreaInsets();
+  
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { paddingBottom: Math.max(insets.bottom, THEME.spacing.md) }]}>
       {tabs.map((tab) => {
         const isActive = activeTab === tab.id;
         return (
@@ -69,7 +72,6 @@ const styles = StyleSheet.create({
     backgroundColor: THEME.colors.background.secondary,
     borderTopWidth: Dimensions.get("window").width >= 758 ? 0 : 1, ///要確認
     borderTopColor: THEME.colors.border.primary,
-    paddingBottom: THEME.spacing.md,
   },
   tab: {
     flex: 1,

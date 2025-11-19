@@ -1,6 +1,7 @@
 import { Slot, usePathname, useRouter } from "expo-router";
 import React from "react";
-import { StyleSheet, View } from "react-native";
+import { StyleSheet } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 import { FooterNav } from "@/src/components/organisms/FooterNav";
 
@@ -40,10 +41,10 @@ export default function TabsLayout() {
   // ルート('/')や'(tabs)'直下のときも課題タブをアクティブ扱いにする
   if (pathname === "/" || pathname === "/(tabs)") activeTab = "assignments";
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top']}>
       <Slot />
       <FooterNav activeTab={activeTab} onTabPress={handleTabPress} />
-    </View>
+    </SafeAreaView>
   );
 }
 

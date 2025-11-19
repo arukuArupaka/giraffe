@@ -221,7 +221,7 @@ export const AssignmentsPageUI: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: THEME.colors.background.secondary,
+    backgroundColor: THEME.colors.background.primary,
   },
   header: {
     flexDirection: "row",
