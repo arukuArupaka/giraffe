@@ -16,7 +16,6 @@ interface TabItem {
 }
 
 const tabs: TabItem[] = [
-  { id: "home", label: "ホーム", icon: "home" },
   { id: "assignments", label: "課題", icon: "document-text" },
   { id: "friends", label: "友達", icon: "people" },
   { id: "ranking", label: "順位", icon: "trophy" },
@@ -27,6 +26,9 @@ export const FooterNav: React.FC<FooterNavProps> = ({
   activeTab,
   onTabPress,
 }) => {
+  // デバッグ: FooterNav が描画されていることを確認
+  console.log("🟢 FooterNav is rendering with tabs:", tabs.length);
+  
   return (
     <View style={styles.container}>
       {tabs.map((tab) => {

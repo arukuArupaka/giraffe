@@ -1,10 +1,9 @@
-import { Button } from "@/src/components/atoms/Button";
 import { Icon } from "@/src/components/atoms/Icon";
 import { CustomText } from "@/src/components/atoms/Text";
 import { THEME } from "@/src/constants/theme";
 import { NavigationService } from "@/src/repositories/navigation";
 import React, { useState } from "react";
-import { FlatList, StyleSheet, TouchableOpacity, View } from "react-native";
+import { FlatList, Image, StyleSheet, TouchableOpacity, View } from "react-native";
 
 interface Assignment {
   id: string;
@@ -117,13 +116,52 @@ export const AssignmentsPageUI: React.FC = () => {
         <CustomText variant="h2" weight="semibold">
           課題管理
         </CustomText>
-        <Button
-          title="追加"
-          onPress={handleAddAssignment}
-          size="sm"
-          style={styles.addButton}
-        />
       </View>
+
+      {/* ステータスカード */}
+      <View style={styles.statusCard}>
+        <View style={styles.statusCardInner}>
+          <View style={styles.avatarContainer}>
+            <View style={styles.avatarCircle}>
+              <Image
+                source={require("../../../../assets/images/giraffe.png")}
+                style={styles.avatar}
+              />
+            </View>
+            <CustomText variant="caption" style={styles.rankText}>
+              上級者
+            </CustomText>
+          </View>
+          <View style={styles.statusTextContainer}>
+            <CustomText variant="body" weight="medium" style={styles.nameText}>
+              ひでと
+            </CustomText>
+            <CustomText variant="body" style={styles.statusText}>
+              Lv：5
+            </CustomText>
+            <CustomText variant="body" style={styles.statusText}>
+              経験値：450
+            </CustomText>
+            <CustomText variant="body" style={styles.submittedText}>
+              提出済み：<CustomText style={styles.greenText}>23</CustomText>
+            </CustomText>
+          </View>
+        </View>
+      </View>
+
+      {/* 課題追加ボタン */}
+      <TouchableOpacity style={styles.addAssignmentCard} onPress={handleAddAssignment}>
+        <Icon name="add-circle" size={32} color="#fff" />
+        <View style={styles.addAssignmentContent}>
+          <CustomText variant="body" weight="medium" style={styles.addAssignmentTitle}>
+            課題を追加
+          </CustomText>
+          <CustomText variant="caption" style={styles.addAssignmentSubtitle}>
+            新しい課題を登録
+          </CustomText>
+        </View>
+        <Icon name="chevron-forward" size={20} color="#fff" />
+      </TouchableOpacity>
 
       <View style={styles.filterContainer}>
         <TouchableOpacity
@@ -197,6 +235,103 @@ const styles = StyleSheet.create({
   },
   addButton: {
     paddingHorizontal: THEME.spacing.md,
+  },
+  /** ステータスカード */
+  statusCard: {
+    backgroundColor: "#222",
+    borderRadius: 16,
+    borderWidth: 3,
+    borderColor: "#fff",
+    padding: 20,
+    marginHorizontal: 16,
+    marginTop: 16,
+    marginBottom: 12,
+    shadowColor: "#000",
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  statusCardInner: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingLeft: 8,
+  },
+  avatarContainer: {
+    alignItems: "center",
+    marginRight:55,
+  },
+  avatarCircle: {
+    width: 80,
+    height: 80,
+    borderRadius: 40,
+    backgroundColor: "#fff",
+    borderWidth: 3,
+    borderColor: "#ddd",
+    justifyContent: "center",
+    alignItems: "center",
+    marginBottom: 8,
+  },
+  avatar: {
+    width: 65,
+    height: 65,
+    resizeMode: "contain",
+  },
+  rankText: {
+    color: "#fff",
+    fontSize: 12,
+    fontWeight: "600",
+  },
+  statusTextContainer: {
+    justifyContent: "center",
+    flex: 1,
+  },
+  nameText: {
+    fontSize: 20,
+    color: "#fff",
+    marginBottom: 6,
+    fontWeight: "600",
+  },
+  statusText: {
+    color: "#fff",
+    fontSize: 15,
+    marginBottom: 3,
+  },
+  submittedText: {
+    color: "#fff",
+    fontSize: 15,
+  },
+  greenText: {
+    color: "#23c02f",
+    fontWeight: "700",
+  },
+  /** 課題追加ボタン */
+  addAssignmentCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#222",
+    borderRadius: 16,
+    borderWidth: 3,
+    borderColor: "#fff",
+    padding: 16,
+    marginHorizontal: 16,
+    marginBottom: 16,
+    shadowColor: "#000",
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  addAssignmentContent: {
+    flex: 1,
+    marginLeft: 12,
+  },
+  addAssignmentTitle: {
+    color: "#fff",
+    fontSize: 16,
+  },
+  addAssignmentSubtitle: {
+    color: "#ccc",
+    fontSize: 14,
+    marginTop: 2,
   },
   filterContainer: {
     flexDirection: "row",
