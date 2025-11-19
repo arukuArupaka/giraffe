@@ -26,9 +26,6 @@ export const FooterNav: React.FC<FooterNavProps> = ({
   activeTab,
   onTabPress,
 }) => {
-  // デバッグ: FooterNav が描画されていることを確認
-  console.log("🟢 FooterNav is rendering with tabs:", tabs.length);
-  
   return (
     <View style={styles.container}>
       {tabs.map((tab) => {
