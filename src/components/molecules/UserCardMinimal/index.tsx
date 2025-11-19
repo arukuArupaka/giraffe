@@ -47,7 +47,7 @@ export const UserCardMinimal: React.FC<UserCardMinimalProps> = ({
     <CardComponent
       style={styles.container}
       onPress={onPress}
-      activeOpacity={onPress ? 0.7 : 1}
+      activeOpacity={onPress ? 0.6 : 1}
     >
       <View style={styles.avatarContainer}>
         {avatarSource ? (
@@ -86,11 +86,20 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
     alignItems: "center",
-    padding: THEME.spacing.md,
+    padding: THEME.spacing.md + 4,
     backgroundColor: THEME.colors.background.primary,
-    borderRadius: THEME.borderRadius.lg,
-    marginBottom: THEME.spacing.sm,
-    ...THEME.shadows.sm,
+    borderRadius: 16,
+    marginBottom: THEME.spacing.md,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 3,
+    },
+    shadowOpacity: 0.15,
+    shadowRadius: 6,
+    elevation: 5,
+    borderWidth: 1,
+    borderColor: THEME.colors.border.primary,
   },
   avatarContainer: {
     marginRight: THEME.spacing.md,
