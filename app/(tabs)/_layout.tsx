@@ -15,10 +15,7 @@ export default function TabsLayout() {
       if (
         appState.current.match(/inactive|background/) &&
         nextAppState === 'active'
-      ) {
-        // タスク復帰時の処理
-        console.log('🔄 App has come to the foreground!');
-      }
+      ) 
       appState.current = nextAppState;
     });
 
