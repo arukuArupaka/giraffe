@@ -1,5 +1,6 @@
 import { Button } from "@/src/components/atoms/Button";
 import { UserCardMinimal } from "@/src/components/molecules/UserCardMinimal";
+import { getUserAvatar } from "@/src/constants/userAvatars";
 import React, { useState } from "react";
 import {
   FlatList,
@@ -12,7 +13,6 @@ import { THEME } from "../../../constants/theme";
 import { NavigationService } from "../../../repositories/navigation";
 import { Icon } from "../../atoms/Icon";
 import { CustomText } from "../../atoms/Text";
-import { getUserAvatar } from "@/src/constants/userAvatars";
 
 interface Friend {
   id: string;
@@ -156,7 +156,7 @@ export const FriendsPageUI: React.FC = () => {
         >
           <CustomText
             variant="body"
-            color={selectedTab === "friends" ? "inverse" : "secondary"}
+            color={selectedTab === "friends" ? "primary" : "secondary"}
           >
             友達 ({mockFriends.length})
           </CustomText>
@@ -171,7 +171,7 @@ export const FriendsPageUI: React.FC = () => {
         >
           <CustomText
             variant="body"
-            color={selectedTab === "requests" ? "inverse" : "secondary"}
+            color={selectedTab === "requests" ? "primary" : "secondary"}
           >
             リクエスト (0)
           </CustomText>
@@ -186,7 +186,7 @@ export const FriendsPageUI: React.FC = () => {
         >
           <CustomText
             variant="body"
-            color={selectedTab === "search" ? "inverse" : "secondary"}
+            color={selectedTab === "search" ? "primary" : "secondary"}
           >
             検索
           </CustomText>
