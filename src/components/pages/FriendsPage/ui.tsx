@@ -3,11 +3,11 @@ import { UserCardMinimal } from "@/src/components/molecules/UserCardMinimal";
 import { getUserAvatar } from "@/src/constants/userAvatars";
 import React, { useState } from "react";
 import {
-    FlatList,
-    ImageSourcePropType,
-    StyleSheet,
-    TouchableOpacity,
-    View,
+  FlatList,
+  ImageSourcePropType,
+  StyleSheet,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import { THEME } from "../../../constants/theme";
 import { NavigationService } from "../../../repositories/navigation";
