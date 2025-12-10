@@ -1,5 +1,7 @@
-import React, { useState } from "react";
+import { useRouter } from "expo-router";
+import React, { useEffect, useState } from "react";
 import {
+  Alert,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -9,10 +11,12 @@ import {
   View,
 } from "react-native";
 import { THEME } from "../../../constants/theme";
-import { ProfileFieldConfig } from "../../../models/Profile/types";
-import { NavigationService } from "../../../repositories/navigation";
+import { ProfileData, ProfileFieldConfig } from "../../../models/Profile/types";
+import { StorageService } from "../../../repositories/storage";
 import { Icon } from "../../atoms/Icon";
 import { CustomText } from "../../atoms/Text";
+
+const PROFILE_STORAGE_KEY = "@profile_data";
 
 interface ProfileFieldEditUIProps {
   fieldConfig: ProfileFieldConfig;
@@ -23,8 +27,31 @@ export const ProfileFieldEditUI: React.FC<ProfileFieldEditUIProps> = ({
   fieldConfig,
   currentValue,
 }) => {
+  const router = useRouter();
   const [value, setValue] = useState(currentValue);
   const [subValue, setSubValue] = useState("");
+
+  // ローカルストレージから初期値を読み込み
+  useEffect(() => {
+    const loadData = async () => {
+      const savedData = await StorageService.getItem<ProfileData>(
+        PROFILE_STORAGE_KEY
+      );
+      if (savedData) {
+        if (fieldConfig.id === "department" && savedData.department) {
+          setValue(savedData.department);
+          if (savedData.departmentDetail) {
+            setSubValue(savedData.departmentDetail);
+          }
+        } else if (savedData[fieldConfig.id]) {
+          setValue(savedData[fieldConfig.id] as string);
+        }
+      }
+    };
+    loadData();
+  }, [fieldConfig.id]);
+  const [showOptions, setShowOptions] = useState(false);
+  const [showSubOptions, setShowSubOptions] = useState(false);
 
   const isDropdown = fieldConfig.type === "dropdown";
   const fieldName = fieldConfig.label;
@@ -37,13 +64,52 @@ export const ProfileFieldEditUI: React.FC<ProfileFieldEditUIProps> = ({
 
   const remainingChars = maxLength ? maxLength - value.length : null;
 
-  const handleSave = () => {
-    // TODO: 保存処理
-    NavigationService.navigate("/profile/edit");
+  const handleValueChange = (newValue: string) => {
+    if (maxLength && newValue.length > maxLength) {
+      Alert.alert(
+        "文字数オーバー",
+        `${fieldName}は最大${maxLength}文字までです。`,
+        [{ text: "OK" }]
+      );
+      return;
+    }
+    setValue(newValue);
+  };
+
+  const handleSave = async () => {
+    try {
+      // 現在のプロフィールデータを取得
+      const savedData = await StorageService.getItem<ProfileData>(
+        PROFILE_STORAGE_KEY
+      );
+      const updatedData: ProfileData = savedData || {
+        nickname: "",
+        grade: "",
+        department: "",
+        departmentDetail: "",
+        hometown: "",
+        lab: "",
+        email: "",
+      };
+
+      // 学部・学科の場合は両方を保存
+      if (fieldConfig.id === "department") {
+        updatedData.department = value;
+        updatedData.departmentDetail = subValue;
+      } else {
+        updatedData[fieldConfig.id] = value;
+      }
+
+      // ローカルストレージに保存
+      await StorageService.setItem(PROFILE_STORAGE_KEY, updatedData);
+      router.back();
+    } catch (error) {
+      Alert.alert("保存エラー", "プロフィールの保存に失敗しました。");
+    }
   };
 
   const handleCancel = () => {
-    NavigationService.navigate("/profile/edit");
+    router.back();
   };
 
   return (
@@ -67,7 +133,10 @@ export const ProfileFieldEditUI: React.FC<ProfileFieldEditUIProps> = ({
             >
               {fieldName}：
             </CustomText>
-            <TouchableOpacity style={styles.dropdown}>
+            <TouchableOpacity
+              style={styles.dropdown}
+              onPress={() => setShowOptions(!showOptions)}
+            >
               <TextInput
                 style={styles.dropdownInput}
                 value={value}
@@ -82,7 +151,31 @@ export const ProfileFieldEditUI: React.FC<ProfileFieldEditUIProps> = ({
               />
             </TouchableOpacity>
 
-            {subFieldName && (
+            {showOptions && (
+              <View style={styles.optionsList}>
+                {options.map((option, index) => (
+                  <TouchableOpacity
+                    key={index}
+                    style={styles.optionItem}
+                    onPress={() => {
+                      setValue(option.value);
+                      setShowOptions(false);
+                      // 理工学部以外を選択した場合、学科名をリセット
+                      if (option.value !== "理工学部") {
+                        setSubValue("");
+                      }
+                    }}
+                  >
+                    <CustomText variant="body">{option.label}</CustomText>
+                    {value === option.value && (
+                      <Icon name="checkmark" size={20} color="#60a5fa" />
+                    )}
+                  </TouchableOpacity>
+                ))}
+              </View>
+            )}
+
+            {subFieldName && fieldConfig.subField?.options && (
               <>
                 <View style={styles.subFieldTitle}>
                   <CustomText
@@ -93,7 +186,18 @@ export const ProfileFieldEditUI: React.FC<ProfileFieldEditUIProps> = ({
                     {subFieldName}：
                   </CustomText>
                 </View>
-                <TouchableOpacity style={styles.dropdown}>
+                <TouchableOpacity
+                  style={[
+                    styles.dropdown,
+                    value !== "理工学部" && styles.dropdownDisabled,
+                  ]}
+                  onPress={() => {
+                    if (value === "理工学部") {
+                      setShowSubOptions(!showSubOptions);
+                    }
+                  }}
+                  disabled={value !== "理工学部"}
+                >
                   <TextInput
                     style={styles.dropdownInput}
                     value={subValue}
@@ -107,6 +211,26 @@ export const ProfileFieldEditUI: React.FC<ProfileFieldEditUIProps> = ({
                     color={THEME.colors.text.tertiary}
                   />
                 </TouchableOpacity>
+
+                {showSubOptions && value === "理工学部" && (
+                  <View style={styles.optionsList}>
+                    {fieldConfig.subField.options.map((option, index) => (
+                      <TouchableOpacity
+                        key={index}
+                        style={styles.optionItem}
+                        onPress={() => {
+                          setSubValue(option.value);
+                          setShowSubOptions(false);
+                        }}
+                      >
+                        <CustomText variant="body">{option.label}</CustomText>
+                        {subValue === option.value && (
+                          <Icon name="checkmark" size={20} color="#60a5fa" />
+                        )}
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                )}
               </>
             )}
           </View>
@@ -136,10 +260,9 @@ export const ProfileFieldEditUI: React.FC<ProfileFieldEditUIProps> = ({
             <TextInput
               style={styles.input}
               value={value}
-              onChangeText={setValue}
+              onChangeText={handleValueChange}
               placeholder={placeholder}
               placeholderTextColor={THEME.colors.text.tertiary}
-              maxLength={maxLength}
               keyboardType={keyboardType}
               autoCapitalize={
                 keyboardType === "email-address" ? "none" : "sentences"
@@ -229,14 +352,31 @@ const styles = StyleSheet.create({
     borderRadius: THEME.borderRadius.md,
     padding: THEME.spacing.md,
   },
+  dropdownDisabled: {
+    opacity: 0.5,
+    backgroundColor: THEME.colors.gray[100],
+  },
   dropdownInput: {
     flex: 1,
     fontSize: THEME.fontSize.md,
     color: THEME.colors.text.primary,
     padding: 0,
   },
+  optionsList: {
+    backgroundColor: THEME.colors.background.primary,
+  },
+  optionItem: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingVertical: THEME.spacing.md,
+    paddingHorizontal: THEME.spacing.sm,
+    borderBottomWidth: 1,
+    borderBottomColor: THEME.colors.border.primary,
+  },
   footer: {
     padding: THEME.spacing.lg,
+    paddingBottom: THEME.spacing.xxl,
     backgroundColor: THEME.colors.background.primary,
     borderTopWidth: 1,
     borderTopColor: THEME.colors.border.primary,

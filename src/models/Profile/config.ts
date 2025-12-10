@@ -27,7 +27,7 @@ export const PROFILE_FIELDS: ProfileFieldConfig[] = [
   },
   {
     id: "department",
-    label: "学部・学科",
+    label: "学部名",
     type: "dropdown",
     placeholder: "学部を選んでください",
     options: [
@@ -52,8 +52,14 @@ export const PROFILE_FIELDS: ProfileFieldConfig[] = [
       label: "学科名",
       placeholder: "学科を選んでください",
       options: [
+        { label: "数理科学科", value: "数理科学科" },
+        { label: "物理科学科", value: "物理科学科" },
+        { label: "電気電子工学科", value: "電気電子工学科" },
         { label: "電子情報工学科", value: "電子情報工学科" },
         { label: "機械工学科", value: "機械工学科" },
+        { label: "ロボティクス学科", value: "ロボティクス学科" },
+        { label: "環境都市工学科", value: "環境都市工学科" },
+        { label: "建築都市デザイン学科", value: "建築都市デザイン学科" },
         { label: "都市システム工学科", value: "都市システム工学科" },
       ],
     },

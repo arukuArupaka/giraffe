@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { useFocusEffect } from "expo-router";
+import React, { useCallback, useState } from "react";
 import {
   Image,
   ScrollView,
@@ -10,20 +11,39 @@ import { THEME } from "../../../constants/theme";
 import { PROFILE_FIELDS } from "../../../models/Profile/config";
 import { ProfileData } from "../../../models/Profile/types";
 import { NavigationService } from "../../../repositories/navigation";
+import { StorageService } from "../../../repositories/storage";
 import { Icon } from "../../atoms/Icon";
 import { CustomText } from "../../atoms/Text";
 import { ProfileFieldItem } from "../../molecules/ProfileFieldItem";
 
+const PROFILE_STORAGE_KEY = "@profile_data";
+
 export const ProfileEditPageUI: React.FC = () => {
   // プロフィールデータを一元管理
   const [profileData, setProfileData] = useState<ProfileData>({
-    nickname: "ひでと",
-    grade: "3回生",
-    department: "理工学部・電子情報工学科",
-    hometown: "愛知",
-    lab: "〇〇研究室",
-    email: "ri------@ed.ritsmei.ac.jp",
+    nickname: "",
+    grade: "",
+    department: "",
+    departmentDetail: "",
+    hometown: "",
+    lab: "",
+    email: "",
   });
+
+  // 画面にフォーカスが戻るたびにローカルストレージからプロフィールデータを読み込み
+  useFocusEffect(
+    useCallback(() => {
+      const loadProfileData = async () => {
+        const savedData = await StorageService.getItem<ProfileData>(
+          PROFILE_STORAGE_KEY
+        );
+        if (savedData) {
+          setProfileData(savedData);
+        }
+      };
+      loadProfileData();
+    }, [])
+  );
 
   const handleSave = () => {
     // TODO: プロフィール保存処理
@@ -56,17 +76,17 @@ export const ProfileEditPageUI: React.FC = () => {
 
           <View style={styles.statsContainer}>
             <View style={styles.statsRow}>
-              <CustomText variant="body" weight="medium">
+              <CustomText variant="body" weight="bold">
                 Lv：5 - 上級者
               </CustomText>
             </View>
             <View style={styles.statsRow}>
-              <CustomText variant="body" color="secondary">
+              <CustomText variant="body" color="secondary" weight="bold">
                 経験値：450
               </CustomText>
             </View>
             <View style={styles.statsRow}>
-              <CustomText variant="body" color="secondary">
+              <CustomText variant="body" color="secondary" weight="bold">
                 提出済み：<CustomText style={styles.greenText}>23</CustomText>
               </CustomText>
             </View>
@@ -142,6 +162,9 @@ const styles = StyleSheet.create({
   },
   statsRow: {
     marginBottom: THEME.spacing.xs,
+  },
+  statsText: {
+    fontSize: THEME.fontSize.lg,
   },
   greenText: {
     color: "#23c02f",

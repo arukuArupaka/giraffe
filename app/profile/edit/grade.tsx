@@ -4,5 +4,5 @@ import { PROFILE_FIELDS } from "@/src/models/Profile/config";
 export default function GradeEdit() {
   const fieldConfig = PROFILE_FIELDS.find((f) => f.id === "grade")!;
 
-  return <ProfileFieldEdit fieldConfig={fieldConfig} currentValue="3回生" />;
+  return <ProfileFieldEdit fieldConfig={fieldConfig} currentValue="" />;
 }
