@@ -15,6 +15,7 @@ interface TextProps {
   weight?: "normal" | "medium" | "semibold" | "bold";
   align?: "left" | "center" | "right";
   style?: TextStyle;
+  numberOfLines?: number;
 }
 
 export const CustomText: React.FC<TextProps> = ({
@@ -24,6 +25,7 @@ export const CustomText: React.FC<TextProps> = ({
   weight = "normal",
   align = "left",
   style,
+  numberOfLines,
 }) => {
   const textStyle = [
     styles.base,
@@ -34,7 +36,11 @@ export const CustomText: React.FC<TextProps> = ({
     style,
   ];
 
-  return <Text style={textStyle}>{children}</Text>;
+  return (
+    <Text style={textStyle} numberOfLines={numberOfLines}>
+      {children}
+    </Text>
+  );
 };
 
 const styles = StyleSheet.create({
