@@ -11,6 +11,7 @@ import {
   View,
 } from "react-native";
 import { THEME } from "../../../constants/theme";
+import { DEPARTMENT_MAJORS_MAP } from "../../../models/Profile/config";
 import { ProfileData, ProfileFieldConfig } from "../../../models/Profile/types";
 import { StorageService } from "../../../repositories/storage";
 import { Icon } from "../../atoms/Icon";
@@ -61,6 +62,13 @@ export const ProfileFieldEditUI: React.FC<ProfileFieldEditUIProps> = ({
   const options = fieldConfig.options || [];
   const subFieldName = fieldConfig.subField?.label;
   const subPlaceholder = fieldConfig.subField?.placeholder;
+
+  // 選択された学部に対応する学科リストを取得
+  const availableMajors = value ? DEPARTMENT_MAJORS_MAP[value] : null;
+  const hasMajors = availableMajors && availableMajors.length > 0;
+  const majorOptions = hasMajors
+    ? availableMajors.map((major) => ({ label: major, value: major }))
+    : [];
 
   const remainingChars = maxLength ? maxLength - value.length : null;
 
@@ -160,10 +168,8 @@ export const ProfileFieldEditUI: React.FC<ProfileFieldEditUIProps> = ({
                     onPress={() => {
                       setValue(option.value);
                       setShowOptions(false);
-                      // 理工学部以外を選択した場合、学科名をリセット
-                      if (option.value !== "理工学部") {
-                        setSubValue("");
-                      }
+                      // 学部を変更したら学科名を必ずクリア（選び直してもらう）
+                      setSubValue("");
                     }}
                   >
                     <CustomText variant="body">{option.label}</CustomText>
@@ -175,7 +181,7 @@ export const ProfileFieldEditUI: React.FC<ProfileFieldEditUIProps> = ({
               </View>
             )}
 
-            {subFieldName && fieldConfig.subField?.options && (
+            {subFieldName && (
               <>
                 <View style={styles.subFieldTitle}>
                   <CustomText
@@ -189,14 +195,12 @@ export const ProfileFieldEditUI: React.FC<ProfileFieldEditUIProps> = ({
                 <TouchableOpacity
                   style={[
                     styles.dropdown,
-                    value !== "理工学部" && styles.dropdownDisabled,
+                    !hasMajors && styles.dropdownDisabled,
                   ]}
-                  onPress={() => {
-                    if (value === "理工学部") {
-                      setShowSubOptions(!showSubOptions);
-                    }
-                  }}
-                  disabled={value !== "理工学部"}
+                  onPress={() =>
+                    hasMajors && setShowSubOptions(!showSubOptions)
+                  }
+                  disabled={!hasMajors}
                 >
                   <TextInput
                     style={styles.dropdownInput}
@@ -212,9 +216,9 @@ export const ProfileFieldEditUI: React.FC<ProfileFieldEditUIProps> = ({
                   />
                 </TouchableOpacity>
 
-                {showSubOptions && value === "理工学部" && (
+                {showSubOptions && hasMajors && (
                   <View style={styles.optionsList}>
-                    {fieldConfig.subField.options.map((option, index) => (
+                    {majorOptions.map((option, index) => (
                       <TouchableOpacity
                         key={index}
                         style={styles.optionItem}
@@ -245,7 +249,7 @@ export const ProfileFieldEditUI: React.FC<ProfileFieldEditUIProps> = ({
                 weight="medium"
                 style={styles.currentValue}
               >
-                {currentValue || "未設定"}
+                {value || "未設定"}
               </CustomText>
             </View>
             {maxLength && (

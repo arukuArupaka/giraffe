@@ -94,14 +94,26 @@ export const ProfileEditPageUI: React.FC = () => {
         </View>
 
         <View style={styles.formSection}>
-          {PROFILE_FIELDS.map((field) => (
-            <ProfileFieldItem
-              key={field.id}
-              label={field.label}
-              value={profileData[field.id] || ""}
-              onPress={() => NavigationService.navigate(field.editRoute)}
-            />
-          ))}
+          {PROFILE_FIELDS.map((field) => {
+            // 学部・学科フィールドの場合、学部と学科を組み合わせて表示
+            let displayValue = profileData[field.id] || "";
+            if (field.id === "department" && profileData.department) {
+              if (profileData.departmentDetail) {
+                displayValue = `${profileData.department}・${profileData.departmentDetail}`;
+              } else {
+                displayValue = profileData.department;
+              }
+            }
+
+            return (
+              <ProfileFieldItem
+                key={field.id}
+                label={field.label}
+                value={displayValue}
+                onPress={() => NavigationService.navigate(field.editRoute)}
+              />
+            );
+          })}
         </View>
       </ScrollView>
     </View>

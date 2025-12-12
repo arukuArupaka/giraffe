@@ -1,5 +1,40 @@
 import { ProfileFieldConfig } from "./types";
 
+// 学部ごとの学科マッピング
+export const DEPARTMENT_MAJORS_MAP: Record<string, string[] | null> = {
+  法学部: null,
+  産業社会学部: null,
+  国際関係学部: ["国際関係学科", "アメリカン大学・立命館大学国際連携学科"],
+  文学部: null, // プロトタイプでは学域選択を省略
+  映像学部: null,
+  経済学部: null,
+  スポーツ健康科学部: null,
+  食マネジメント学部: null,
+  政策科学部: null,
+  総合心理学部: null,
+  グローバル教養学部: null,
+  経営学部: ["経営学科", "国際経営学科"],
+  理工学部: [
+    "数理科学科",
+    "物理科学科",
+    "電気電子工学科",
+    "電子情報工学科",
+    "機械工学科",
+    "ロボティクス学科",
+    "環境都市工学科",
+    "建築都市デザイン学科",
+  ],
+  情報理工学部: null, // プロトタイプではコース選択を省略
+  生命科学部: ["応用化学科", "生物工学科", "生命情報学科", "生命医科学科"],
+  薬学部: ["薬学科", "創薬科学科"],
+};
+
+// 学部名の選択肢を生成
+const departmentOptions = Object.keys(DEPARTMENT_MAJORS_MAP).map((dept) => ({
+  label: dept,
+  value: dept,
+}));
+
 export const PROFILE_FIELDS: ProfileFieldConfig[] = [
   {
     id: "nickname",
@@ -27,41 +62,15 @@ export const PROFILE_FIELDS: ProfileFieldConfig[] = [
   },
   {
     id: "department",
-    label: "学部名",
+    label: "学部・学科",
     type: "dropdown",
     placeholder: "学部を選んでください",
-    options: [
-      { label: "理工学部", value: "理工学部" },
-      { label: "情報理工学部", value: "情報理工学部" },
-      { label: "経済学部", value: "経済学部" },
-      { label: "経営学部", value: "経営学部" },
-      { label: "法学部", value: "法学部" },
-      { label: "文学部", value: "文学部" },
-      { label: "国際関係学部", value: "国際関係学部" },
-      { label: "産業社会学部", value: "産業社会学部" },
-      { label: "政策科学部", value: "政策科学部" },
-      { label: "総合心理学部", value: "総合心理学部" },
-      { label: "グローバル教養学部", value: "グローバル教養学部" },
-      { label: "映像学部", value: "映像学部" },
-      { label: "薬学部", value: "薬学部" },
-      { label: "生命科学部", value: "生命科学部" },
-      { label: "スポーツ健康科学部", value: "スポーツ健康科学部" },
-    ],
+    options: departmentOptions,
     subField: {
       id: "departmentDetail",
       label: "学科名",
       placeholder: "学科を選んでください",
-      options: [
-        { label: "数理科学科", value: "数理科学科" },
-        { label: "物理科学科", value: "物理科学科" },
-        { label: "電気電子工学科", value: "電気電子工学科" },
-        { label: "電子情報工学科", value: "電子情報工学科" },
-        { label: "機械工学科", value: "機械工学科" },
-        { label: "ロボティクス学科", value: "ロボティクス学科" },
-        { label: "環境都市工学科", value: "環境都市工学科" },
-        { label: "建築都市デザイン学科", value: "建築都市デザイン学科" },
-        { label: "都市システム工学科", value: "都市システム工学科" },
-      ],
+      options: [], // 動的に設定される
     },
     editRoute: "/profile/edit/department",
   },
