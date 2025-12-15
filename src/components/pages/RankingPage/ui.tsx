@@ -1,12 +1,12 @@
 import { getUserAvatar } from "@/src/constants/userAvatars";
 import React, { useState } from "react";
 import {
-    FlatList,
-    Image,
-    ImageSourcePropType,
-    StyleSheet,
-    TouchableOpacity,
-    View,
+  FlatList,
+  Image,
+  ImageSourcePropType,
+  StyleSheet,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import { THEME } from "../../../constants/theme";
 import { NavigationService } from "../../../repositories/navigation";
@@ -90,7 +90,9 @@ const renderAvatar = (
   };
 
   if (avatarSource) {
-    return <Image source={avatarSource} style={[styles.avatar, dimensionStyle]} />;
+    return (
+      <Image source={avatarSource} style={[styles.avatar, dimensionStyle]} />
+    );
   }
 
   return (
@@ -206,40 +208,11 @@ export const RankingPageUI: React.FC = () => {
               variant="caption"
               color={selectedPeriod === "all" ? "inverse" : "secondary"}
             >
-              全体
+              通年
             </CustomText>
           </TouchableOpacity>
         </View>
       </View>
-
-      {currentUser && (
-        <View style={styles.currentUserCard}>
-          <CustomText
-            variant="h3"
-            weight="semibold"
-            style={styles.currentUserTitle}
-          >
-            あなたの順位
-          </CustomText>
-          <View style={styles.currentUserInfo}>
-            {renderAvatar(currentUser.avatar, currentUser.nickname, 56)}
-            <View>
-              <CustomText variant="h2" weight="bold" color="primary">
-                #{currentUser.rank}
-              </CustomText>
-              <View style={styles.currentUserStats}>
-                <CustomText variant="body" weight="medium">
-                  Lv.{currentUser.level} {currentUser.title}
-                </CustomText>
-                <CustomText variant="caption" color="secondary">
-                  経験値: {currentUser.experience} | 提出数:{" "}
-                  {currentUser.submittedAssignments}
-                </CustomText>
-              </View>
-            </View>
-          </View>
-        </View>
-      )}
 
       <FlatList
         data={mockRanking}
@@ -255,13 +228,14 @@ export const RankingPageUI: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: THEME.colors.background.secondary,
+    backgroundColor: THEME.colors.background.primary,
   },
   header: {
     flexDirection: "row",
-    justifyContent: "space-between",
+    justifyContent: "center",
     alignItems: "center",
-    padding: THEME.spacing.lg,
+    paddingVertical: THEME.spacing.sm,
+    paddingHorizontal: THEME.spacing.lg,
     backgroundColor: THEME.colors.background.primary,
   },
   periodSelector: {
@@ -277,19 +251,6 @@ const styles = StyleSheet.create({
   },
   activePeriod: {
     backgroundColor: THEME.colors.primary[500],
-  },
-  currentUserTitle: {
-    marginBottom: THEME.spacing.md,
-    textAlign: "center",
-  },
-  currentUserInfo: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: THEME.spacing.md,
-  },
-  currentUserStats: {
-    alignItems: "flex-start",
-    marginTop: THEME.spacing.xs,
   },
   listContainer: {
     padding: THEME.spacing.lg,

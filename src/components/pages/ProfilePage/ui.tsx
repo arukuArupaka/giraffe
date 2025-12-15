@@ -30,7 +30,10 @@ export const ProfilePageUI: React.FC = () => {
   };
 
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.scrollContent}
+    >
       <View style={styles.header}>
         <View style={styles.avatarContainer}>
           <Image
@@ -169,6 +172,9 @@ export const ProfilePageUI: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: THEME.colors.background.primary,
+  },
+  scrollContent: {
     backgroundColor: THEME.colors.background.secondary,
   },
   header: {
