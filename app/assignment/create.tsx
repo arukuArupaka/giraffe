@@ -1,3 +1,4 @@
+import { DropdownWithLabel } from "@/src/components/molecules/DropdownWithLabel";
 import { InputWithLabel } from "@/src/components/molecules/InputWithLabel";
 import { THEME } from "@/src/constants/theme";
 import { NavigationService } from "@/src/repositories/navigation";
@@ -13,6 +14,9 @@ export default function AssignmentCreatePage() {
     period: "",
     deadline: "",
     description: "",
+    content: "",
+    submissionMethod: "",
+    submissionFormat: "",
   });
 
   const handleSave = () => {
@@ -59,7 +63,53 @@ export default function AssignmentCreatePage() {
           label="締切日"
           value={formData.deadline}
           onChangeText={(text) => setFormData({ ...formData, deadline: text })}
-          placeholder="例: 2025-1-1"
+          placeholder="例: 2025-12-31"
+        />
+
+        <InputWithLabel
+          label="課題内容"
+          value={formData.content}
+          onChangeText={(text) => {
+            if (text.length <= 100) {
+              setFormData({ ...formData, content: text });
+            }
+          }}
+          placeholder="課題内容を入力してください（100文字以内）"
+          multiline
+          numberOfLines={4}
+        />
+
+        <DropdownWithLabel
+          label="提出方法"
+          value={formData.submissionMethod}
+          onValueChange={(value) =>
+            setFormData({ ...formData, submissionMethod: value })
+          }
+          options={[
+            { label: "manaba", value: "manaba" },
+            { label: "respon", value: "respon" },
+            { label: "メール", value: "email" },
+            { label: "印刷提出", value: "print" },
+            { label: "その他", value: "other" },
+          ]}
+          placeholder="提出方法を選択してください"
+        />
+
+        <DropdownWithLabel
+          label="提出形式"
+          value={formData.submissionFormat}
+          onValueChange={(value) =>
+            setFormData({ ...formData, submissionFormat: value })
+          }
+          options={[
+            { label: "PDF", value: "pdf" },
+            { label: "Word", value: "word" },
+            { label: "Excel", value: "excel" },
+            { label: "PowerPoint", value: "powerpoint" },
+            { label: "紙", value: "paper" },
+            { label: "その他", value: "other" },
+          ]}
+          placeholder="提出形式を選択してください"
         />
 
         <View style={styles.buttonContainer}>
@@ -83,11 +133,12 @@ const styles = StyleSheet.create({
   },
   form: {
     padding: THEME.spacing.lg,
+    paddingBottom: 300,
   },
   buttonContainer: {
     flexDirection: "row",
     gap: THEME.spacing.md,
-    marginTop: THEME.spacing.xl,
+    marginTop: THEME.spacing.xxl,
   },
   cancelButton: {
     flex: 1,
