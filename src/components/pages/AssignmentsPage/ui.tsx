@@ -1,6 +1,7 @@
 import { Icon } from "@/src/components/atoms/Icon";
 import { CustomText } from "@/src/components/atoms/Text";
 import { THEME } from "@/src/constants/theme";
+import { AssignmentModel } from "@/src/models/Assignment/model";
 import { NavigationService } from "@/src/repositories/navigation";
 import React, { useState } from "react";
 import {
@@ -11,48 +12,35 @@ import {
   View,
 } from "react-native";
 
-// 締切日から残り日数を計算する関数
-const calculateDaysLeft = (deadline: string): number => {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0); // 時刻をリセット
-
-  const deadlineDate = new Date(deadline);
-  deadlineDate.setHours(0, 0, 0, 0); // 時刻をリセット
-
-  const diffTime = deadlineDate.getTime() - today.getTime();
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-  return diffDays;
-};
-
-interface Assignment {
+// 簡易表示用のインターフェース
+interface AssignmentListItem {
   id: string;
   title: string;
   subject: string;
-  deadline: string;
+  deadline: Date;
   isSubmitted: boolean;
 }
 
-const mockAssignments: Assignment[] = [
+const mockAssignments: AssignmentListItem[] = [
   {
     id: "1",
     title: "データベース設計レポート",
     subject: "データベース",
-    deadline: "2025-12-20",
+    deadline: new Date("2025-12-20"),
     isSubmitted: true,
   },
   {
     id: "2",
     title: "アルゴリズム課題",
     subject: "アルゴリズム",
-    deadline: "2025-12-25",
+    deadline: new Date("2025-12-25"),
     isSubmitted: false,
   },
   {
     id: "3",
     title: "Webアプリケーション開発",
     subject: "Web開発",
-    deadline: "2025-12-30",
+    deadline: new Date("2025-12-30"),
     isSubmitted: false,
   },
 ];
@@ -81,8 +69,11 @@ export const AssignmentsPageUI: React.FC = () => {
     NavigationService.navigate("/assignment/[id]", { id: assignmentId });
   };
 
-  const renderAssignmentItem = ({ item }: { item: Assignment }) => {
-    const daysLeft = calculateDaysLeft(item.deadline);
+  const renderAssignmentItem = ({ item }: { item: AssignmentListItem }) => {
+    // 共通関数を使用して残り日数を計算
+    const daysLeft = AssignmentModel.calculateDaysLeft(item.deadline);
+    // 締切日を文字列形式に変換
+    const deadlineStr = AssignmentModel.formatDeadline(item.deadline);
 
     return (
       <TouchableOpacity
@@ -117,7 +108,7 @@ export const AssignmentsPageUI: React.FC = () => {
               color={THEME.colors.text.secondary}
             />
             <CustomText variant="caption" color="secondary">
-              締切: {item.deadline}
+              締切: {deadlineStr}
             </CustomText>
           </View>
 

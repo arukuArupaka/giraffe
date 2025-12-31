@@ -1,58 +1,64 @@
 import { Icon } from "@/src/components/atoms/Icon";
 import { CustomText } from "@/src/components/atoms/Text";
 import { THEME } from "@/src/constants/theme";
+import { AssignmentModel } from "@/src/models/Assignment/model";
+import { Assignment } from "@/src/models/Assignment/types";
 import { useLocalSearchParams } from "expo-router";
 import React from "react";
 import { ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
 
-// 締切日から残り日数を計算する関数
-const calculateDaysLeft = (deadline: string): number => {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0); // 時刻をリセット
-
-  const deadlineDate = new Date(deadline);
-  deadlineDate.setHours(0, 0, 0, 0); // 時刻をリセット
-
-  const diffTime = deadlineDate.getTime() - today.getTime();
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-  return diffDays;
-};
-
 // モックデータ - 実際はAPIから取得
-const mockAssignmentDetails: Record<string, any> = {
+const mockAssignmentDetails: Record<string, Assignment> = {
   "1": {
     id: "1",
+    userId: "user1",
     title: "データベース設計レポート",
     subject: "データベース",
-    deadline: "2025-12-20",
+    dayOfWeek: "月曜日",
+    period: 3,
+    deadline: new Date("2025-12-20"),
     isSubmitted: false,
     content: "ER図と正規化を考慮した\nデータベース設計レポートを提出する",
     submissionMethod: "manaba",
-    submissionFormat: "PDF",
+    submissionFormat: "pdf",
     attachments: ["要件資料.pdf"],
+    tags: [],
+    createdAt: new Date(),
+    updatedAt: new Date(),
   },
   "2": {
     id: "2",
+    userId: "user1",
     title: "アルゴリズム課題",
     subject: "アルゴリズム",
-    deadline: "2025-12-25",
+    dayOfWeek: "水曜日",
+    period: 2,
+    deadline: new Date("2025-12-25"),
     isSubmitted: false,
     content: "ソートアルゴリズムの実装と分析",
     submissionMethod: "respon",
-    submissionFormat: "Word",
+    submissionFormat: "word",
     attachments: [],
+    tags: [],
+    createdAt: new Date(),
+    updatedAt: new Date(),
   },
   "3": {
     id: "3",
+    userId: "user1",
     title: "Webアプリケーション開発",
     subject: "Web開発",
-    deadline: "2025-12-30",
+    dayOfWeek: "金曜日",
+    period: 4,
+    deadline: new Date("2025-12-30"),
     isSubmitted: false,
     content: "React/Next.jsを使用したWebアプリケーションの開発",
     submissionMethod: "manaba",
-    submissionFormat: "PDF",
+    submissionFormat: "pdf",
     attachments: ["開発要件.pdf", "デザイン資料.pdf"],
+    tags: [],
+    createdAt: new Date(),
+    updatedAt: new Date(),
   },
 };
 
@@ -60,8 +66,10 @@ export default function AssignmentDetailPage() {
   const { id } = useLocalSearchParams();
   const assignment = mockAssignmentDetails[id as string];
 
-  // 残り日数を動的に計算
-  const daysLeft = assignment ? calculateDaysLeft(assignment.deadline) : 0;
+  // 残り日数を動的に計算（共通関数を使用）
+  const daysLeft = assignment
+    ? AssignmentModel.calculateDaysLeft(assignment.deadline)
+    : 0;
 
   if (!assignment) {
     return (
@@ -70,6 +78,9 @@ export default function AssignmentDetailPage() {
       </View>
     );
   }
+
+  // 締切日を文字列形式に変換
+  const deadlineStr = AssignmentModel.formatDeadline(assignment.deadline);
 
   return (
     <ScrollView style={styles.container}>
@@ -99,7 +110,7 @@ export default function AssignmentDetailPage() {
           <View style={styles.deadlineContainer}>
             <Icon name="time" size={20} color={THEME.colors.warning} />
             <CustomText variant="body" weight="medium" style={styles.deadline}>
-              {assignment.deadline}
+              {deadlineStr}
             </CustomText>
             <CustomText variant="body" color="secondary">
               {daysLeft > 0

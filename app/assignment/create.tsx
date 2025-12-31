@@ -6,21 +6,51 @@ import React, { useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { Button } from "../../src/components/atoms/Button";
 
+// フォーム用の型定義
+interface AssignmentFormData {
+  title: string;
+  subject: string;
+  dayOfWeek: string;
+  period: string;
+  deadline: string;
+  content: string;
+  submissionMethod: "" | "manaba" | "respon" | "email" | "print" | "other";
+  submissionFormat:
+    | ""
+    | "pdf"
+    | "word"
+    | "excel"
+    | "powerpoint"
+    | "paper"
+    | "other";
+}
+
 export default function AssignmentCreatePage() {
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<AssignmentFormData>({
     title: "",
     subject: "",
     dayOfWeek: "",
     period: "",
     deadline: "",
-    description: "",
     content: "",
     submissionMethod: "",
     submissionFormat: "",
   });
 
   const handleSave = () => {
-    // 課題保存のロジック
+    // TODO: Assignment型に変換してAPIに送信
+    // const assignment: Partial<Assignment> = {
+    //   title: formData.title,
+    //   subject: formData.subject,
+    //   dayOfWeek: formData.dayOfWeek,
+    //   period: Number(formData.period),
+    //   deadline: new Date(formData.deadline),
+    //   content: formData.content,
+    //   submissionMethod: formData.submissionMethod || undefined,
+    //   submissionFormat: formData.submissionFormat || undefined,
+    //   isSubmitted: false,
+    //   tags: [],
+    // };
     NavigationService.goBack();
   };
 
@@ -83,7 +113,10 @@ export default function AssignmentCreatePage() {
           label="提出方法"
           value={formData.submissionMethod}
           onValueChange={(value) =>
-            setFormData({ ...formData, submissionMethod: value })
+            setFormData({
+              ...formData,
+              submissionMethod: value as AssignmentFormData["submissionMethod"],
+            })
           }
           options={[
             { label: "manaba", value: "manaba" },
@@ -99,7 +132,10 @@ export default function AssignmentCreatePage() {
           label="提出形式"
           value={formData.submissionFormat}
           onValueChange={(value) =>
-            setFormData({ ...formData, submissionFormat: value })
+            setFormData({
+              ...formData,
+              submissionFormat: value as AssignmentFormData["submissionFormat"],
+            })
           }
           options={[
             { label: "PDF", value: "pdf" },
