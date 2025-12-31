@@ -15,7 +15,7 @@ const mockAssignmentDetails: Record<string, Assignment> = {
     title: "データベース設計レポート",
     subject: "データベース",
     dayOfWeek: "月曜日",
-    period: 3,
+    period: 1,
     deadline: new Date("2025-12-20"),
     isSubmitted: false,
     content: "ER図と正規化を考慮した\nデータベース設計レポートを提出する",
