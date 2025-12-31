@@ -26,7 +26,7 @@ const mockAssignmentDetails: Record<string, any> = {
     title: "データベース設計レポート",
     subject: "データベース",
     deadline: "2025-12-20",
-    isSubmitted: false,
+    isSubmitted: true,
     content: "ER図と正規化を考慮した\nデータベース設計レポートを提出する",
     submissionMethod: "manaba",
     submissionFormat: "PDF",
