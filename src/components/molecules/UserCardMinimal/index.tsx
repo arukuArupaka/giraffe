@@ -106,6 +106,7 @@ const styles = StyleSheet.create({
     borderRadius: 24,
     borderWidth: 3,
     borderColor: "#ddd",
+    backgroundColor: "#ffffff",
   },
   avatarPlaceholder: {
     width: 48,

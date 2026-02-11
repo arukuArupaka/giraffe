@@ -295,6 +295,7 @@ const styles = StyleSheet.create({
     marginRight: THEME.spacing.md,
     borderWidth: 3,
     borderColor: "#ddd",
+    backgroundColor: "#ffffff",
   },
   avatarPlaceholder: {
     width: 48,
