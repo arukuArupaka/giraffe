@@ -179,7 +179,9 @@ const styles = StyleSheet.create({
   },
   header: {
     alignItems: "center",
-    padding: THEME.spacing.xl,
+    paddingHorizontal: THEME.spacing.md,
+    paddingTop: 2,
+    paddingBottom: THEME.spacing.xs,
     backgroundColor: THEME.colors.background.primary,
   },
   avatarContainer: {
@@ -197,7 +199,8 @@ const styles = StyleSheet.create({
   },
   statsContainer: {
     flexDirection: "row",
-    padding: THEME.spacing.lg,
+    padding: THEME.spacing.md,
+    paddingTop: 2,
     justifyContent: "space-around",
   },
   statCard: {

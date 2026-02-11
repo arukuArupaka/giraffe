@@ -1,3 +1,4 @@
+import { DropdownWithLabel } from "@/src/components/molecules/DropdownWithLabel";
 import { InputWithLabel } from "@/src/components/molecules/InputWithLabel";
 import { THEME } from "@/src/constants/theme";
 import { NavigationService } from "@/src/repositories/navigation";
@@ -5,18 +6,51 @@ import React, { useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { Button } from "../../src/components/atoms/Button";
 
+// フォーム用の型定義
+interface AssignmentFormData {
+  title: string;
+  subject: string;
+  dayOfWeek: string;
+  period: string;
+  deadline: string;
+  content: string;
+  submissionMethod: "" | "manaba" | "respon" | "email" | "print" | "other";
+  submissionFormat:
+    | ""
+    | "pdf"
+    | "word"
+    | "excel"
+    | "powerpoint"
+    | "paper"
+    | "other";
+}
+
 export default function AssignmentCreatePage() {
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<AssignmentFormData>({
     title: "",
     subject: "",
     dayOfWeek: "",
     period: "",
     deadline: "",
-    description: "",
+    content: "",
+    submissionMethod: "",
+    submissionFormat: "",
   });
 
   const handleSave = () => {
-    // 課題保存のロジック
+    // TODO: Assignment型に変換してAPIに送信
+    // const assignment: Partial<Assignment> = {
+    //   title: formData.title,
+    //   subject: formData.subject,
+    //   dayOfWeek: formData.dayOfWeek,
+    //   period: Number(formData.period),
+    //   deadline: new Date(formData.deadline),
+    //   content: formData.content,
+    //   submissionMethod: formData.submissionMethod || undefined,
+    //   submissionFormat: formData.submissionFormat || undefined,
+    //   isSubmitted: false,
+    //   tags: [],
+    // };
     NavigationService.goBack();
   };
 
@@ -59,7 +93,59 @@ export default function AssignmentCreatePage() {
           label="締切日"
           value={formData.deadline}
           onChangeText={(text) => setFormData({ ...formData, deadline: text })}
-          placeholder="例: 2025-1-1"
+          placeholder="例: 2025-12-31"
+        />
+
+        <InputWithLabel
+          label="課題内容"
+          value={formData.content}
+          onChangeText={(text) => {
+            if (text.length <= 100) {
+              setFormData({ ...formData, content: text });
+            }
+          }}
+          placeholder="課題内容を入力してください（100文字以内）"
+          multiline
+          numberOfLines={4}
+        />
+
+        <DropdownWithLabel
+          label="提出方法"
+          value={formData.submissionMethod}
+          onValueChange={(value) =>
+            setFormData({
+              ...formData,
+              submissionMethod: value as AssignmentFormData["submissionMethod"],
+            })
+          }
+          options={[
+            { label: "manaba", value: "manaba" },
+            { label: "respon", value: "respon" },
+            { label: "メール", value: "email" },
+            { label: "印刷提出", value: "print" },
+            { label: "その他", value: "other" },
+          ]}
+          placeholder="提出方法を選択してください"
+        />
+
+        <DropdownWithLabel
+          label="提出形式"
+          value={formData.submissionFormat}
+          onValueChange={(value) =>
+            setFormData({
+              ...formData,
+              submissionFormat: value as AssignmentFormData["submissionFormat"],
+            })
+          }
+          options={[
+            { label: "PDF", value: "pdf" },
+            { label: "Word", value: "word" },
+            { label: "Excel", value: "excel" },
+            { label: "PowerPoint", value: "powerpoint" },
+            { label: "紙", value: "paper" },
+            { label: "その他", value: "other" },
+          ]}
+          placeholder="提出形式を選択してください"
         />
 
         <View style={styles.buttonContainer}>
@@ -83,11 +169,13 @@ const styles = StyleSheet.create({
   },
   form: {
     padding: THEME.spacing.lg,
+    paddingBottom: 400,
+    gap: THEME.spacing.md,
   },
   buttonContainer: {
     flexDirection: "row",
     gap: THEME.spacing.md,
-    marginTop: THEME.spacing.xl,
+    marginTop: THEME.spacing.xxl,
   },
   cancelButton: {
     flex: 1,
