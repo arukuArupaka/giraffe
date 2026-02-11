@@ -17,12 +17,13 @@ export default function RootLayout() {
             backgroundColor: "#FFD900",
           },
           headerTintColor: THEME.colors.text.primary,
+          headerBackButtonDisplayMode: "minimal",
           headerTitle: "しめきりん",
           headerTitleStyle: {
             fontWeight: THEME.fontWeight.semibold,
             color: "#ffffff",
           },
-          headerStatusBarHeight: 0,
+          // headerStatusBarHeight: 0,
         }}
       />
     </SafeAreaProvider>
