@@ -120,8 +120,8 @@ export const AssignmentsPageUI: React.FC = () => {
               {daysLeft > 0
                 ? `${daysLeft}日後`
                 : daysLeft === 0
-                ? "今日"
-                : `${Math.abs(daysLeft)}日超過`}
+                  ? "今日"
+                  : `${Math.abs(daysLeft)}日超過`}
             </CustomText>
           )}
         </View>
@@ -257,6 +257,7 @@ const styles = StyleSheet.create({
     borderColor: "#fff",
     padding: 15,
     marginHorizontal: 16,
+    marginTop: 0,
     marginBottom: 8,
     shadowColor: "#000",
     shadowOpacity: 0.25,

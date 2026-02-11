@@ -68,7 +68,7 @@ const mockRanking: RankingUser[] = [
 ];
 
 const resolveAvatarSource = (
-  avatar?: string | ImageSourcePropType
+  avatar?: string | ImageSourcePropType,
 ): ImageSourcePropType | undefined => {
   if (!avatar) {
     return undefined;
@@ -80,7 +80,7 @@ const resolveAvatarSource = (
 const renderAvatar = (
   avatar: string | ImageSourcePropType | undefined,
   nickname: string,
-  size: number = 48
+  size: number = 48,
 ) => {
   const avatarSource = resolveAvatarSource(avatar);
   const dimensionStyle = {
@@ -106,7 +106,7 @@ const renderAvatar = (
 
 export const RankingPageUI: React.FC = () => {
   const [selectedPeriod, setSelectedPeriod] = useState<"current" | "all">(
-    "current"
+    "current",
   );
 
   const handleUserPress = (userId: string) => {
@@ -133,8 +133,8 @@ export const RankingPageUI: React.FC = () => {
               item.rank === 1
                 ? "#FFD700"
                 : item.rank === 2
-                ? "#C0C0C0"
-                : "#CD7F32"
+                  ? "#C0C0C0"
+                  : "#CD7F32"
             }
           />
         ) : (
@@ -234,7 +234,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
-    paddingVertical: THEME.spacing.sm,
+    paddingVertical: 0,
     paddingHorizontal: THEME.spacing.lg,
     backgroundColor: THEME.colors.background.primary,
   },
@@ -253,7 +253,8 @@ const styles = StyleSheet.create({
     backgroundColor: THEME.colors.primary[500],
   },
   listContainer: {
-    padding: THEME.spacing.lg,
+    padding: THEME.spacing.md,
+    paddingTop: 0,
   },
   rankingCard: {
     flexDirection: "row",
