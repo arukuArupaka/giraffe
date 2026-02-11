@@ -7,9 +7,20 @@ const STORAGE_KEYS = {
   SETTINGS: "settings",
 } as const;
 
+type User = {
+  id: string;
+  email: string;
+  nickname: string;
+  department: string;
+  grade: number;
+  level: number;
+  experience: number;
+  title: string;
+};
+
 export const useAuth = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {

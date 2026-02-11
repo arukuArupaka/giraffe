@@ -132,11 +132,6 @@ const styles = StyleSheet.create({
   },
   optionsList: {
     backgroundColor: THEME.colors.background.primary,
-    borderWidth: 1,
-    borderColor: THEME.colors.border.primary,
-    borderRadius: THEME.borderRadius.md,
-    marginTop: THEME.spacing.xs,
-    maxHeight: 200,
   },
   optionItem: {
     flexDirection: "row",
