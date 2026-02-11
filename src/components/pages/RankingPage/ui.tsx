@@ -9,15 +9,20 @@ import {
   View,
 } from "react-native";
 import { THEME } from "../../../constants/theme";
-import { NavigationService } from "../../../repositories/navigation";
 import { Icon } from "../../atoms/Icon";
 import { CustomText } from "../../atoms/Text";
+import { UserProfileModal } from "../../organisms/UserProfileModal";
 
 interface RankingUser {
   id: string;
   nickname: string;
   level: number;
   title: string;
+  university?: string;
+  department?: string;
+  departmentDetail?: string;
+  grade?: number;
+  hometown?: string;
   experience: number;
   submittedAssignments: number;
   rank: number;
@@ -30,6 +35,11 @@ const mockRanking: RankingUser[] = [
     nickname: "こうき",
     level: 8,
     title: "伝説",
+    university: "立命館大学",
+    department: "理工学部",
+    departmentDetail: "情報理工学科",
+    grade: 3,
+    hometown: "大阪府",
     experience: 750,
     submittedAssignments: 45,
     rank: 1,
@@ -40,6 +50,11 @@ const mockRanking: RankingUser[] = [
     nickname: "たいが",
     level: 7,
     title: "マスター",
+    university: "立命館大学",
+    department: "理工学部",
+    departmentDetail: "電子情報工学科",
+    grade: 2,
+    hometown: "京都府",
     experience: 650,
     submittedAssignments: 38,
     rank: 2,
@@ -50,6 +65,11 @@ const mockRanking: RankingUser[] = [
     nickname: "堀ちゃん",
     level: 6,
     title: "達人",
+    university: "立命館大学",
+    department: "理工学部",
+    departmentDetail: "機械工学科",
+    grade: 3,
+    hometown: "兵庫県",
     experience: 580,
     submittedAssignments: 32,
     rank: 3,
@@ -60,6 +80,11 @@ const mockRanking: RankingUser[] = [
     nickname: "あなた",
     level: 5,
     title: "上級者",
+    university: "立命館大学",
+    department: "理工学部",
+    departmentDetail: "情報理工学科",
+    grade: 3,
+    hometown: "滋賀県",
     experience: 450,
     submittedAssignments: 23,
     rank: 4,
@@ -108,74 +133,91 @@ export const RankingPageUI: React.FC = () => {
   const [selectedPeriod, setSelectedPeriod] = useState<"current" | "all">(
     "current",
   );
+  const [selectedUser, setSelectedUser] = useState<RankingUser | null>(null);
+  const [modalVisible, setModalVisible] = useState(false);
 
-  const handleUserPress = (userId: string) => {
-    NavigationService.navigate("/friend/[id]", { id: userId });
+  const handleUserPress = (user: RankingUser) => {
+    setSelectedUser(user);
+    setModalVisible(true);
   };
 
-  const renderRankingItem = ({ item }: { item: RankingUser }) => (
-    <TouchableOpacity
-      style={[
-        styles.rankingCard,
-        item.nickname === "あなた" && styles.currentUserCard,
-      ]}
-      onPress={() => handleUserPress(item.id)}
-      activeOpacity={0.6}
-    >
-      <View style={styles.rankContainer}>
-        {item.rank <= 3 ? (
-          <Icon
-            name={
-              item.rank === 1 ? "trophy" : item.rank === 2 ? "medal" : "ribbon"
-            }
-            size={24}
-            color={
-              item.rank === 1
-                ? "#FFD700"
-                : item.rank === 2
-                  ? "#C0C0C0"
-                  : "#CD7F32"
-            }
-          />
-        ) : (
-          <CustomText variant="h3" weight="bold" style={styles.rankNumber}>
-            {item.rank}
-          </CustomText>
-        )}
-      </View>
+  const renderRankingItem = ({ item }: { item: RankingUser }) => {
+    const avatarSource = resolveAvatarSource(item.avatar);
+    const isCurrentUser = item.nickname === "あなた";
 
-      <View style={styles.userSection}>
-        {renderAvatar(item.avatar, item.nickname)}
-        <View style={styles.userInfo}>
-          <CustomText variant="body" weight="medium">
-            {item.nickname}
-          </CustomText>
-          <CustomText variant="caption" color="secondary">
-            Lv.{item.level} {item.title}
-          </CustomText>
+    return (
+      <TouchableOpacity
+        style={[styles.rankingCard, isCurrentUser && styles.currentUserCard]}
+        onPress={() => handleUserPress(item)}
+        activeOpacity={0.7}
+      >
+        <View style={styles.rankContainer}>
+          {item.rank <= 3 ? (
+            <Icon
+              name={
+                item.rank === 1
+                  ? "trophy"
+                  : item.rank === 2
+                    ? "medal"
+                    : "ribbon"
+              }
+              size={28}
+              color={
+                item.rank === 1
+                  ? "#FFD700"
+                  : item.rank === 2
+                    ? "#C0C0C0"
+                    : "#CD7F32"
+              }
+            />
+          ) : (
+            <CustomText variant="h3" weight="bold" style={styles.rankNumber}>
+              {item.rank}
+            </CustomText>
+          )}
         </View>
-      </View>
 
-      <View style={styles.statsContainer}>
-        <View style={styles.statItem}>
-          <CustomText variant="caption" color="secondary">
-            経験値
-          </CustomText>
-          <CustomText variant="body" weight="medium">
-            {item.experience}
-          </CustomText>
+        <View style={styles.userSection}>
+          {avatarSource ? (
+            <Image source={avatarSource} style={styles.avatar} />
+          ) : (
+            <View style={styles.avatarPlaceholder}>
+              <CustomText variant="h3" color="inverse">
+                {item.nickname.charAt(0).toUpperCase()}
+              </CustomText>
+            </View>
+          )}
+          <View style={styles.userInfo}>
+            <CustomText variant="body" weight="medium" style={styles.userName}>
+              {item.nickname}
+            </CustomText>
+            <CustomText variant="caption" style={styles.userTitle}>
+              Lv.{item.level} {item.title}
+            </CustomText>
+          </View>
         </View>
-        <View style={styles.statItem}>
-          <CustomText variant="caption" color="secondary">
-            提出数
-          </CustomText>
-          <CustomText variant="body" weight="medium">
-            {item.submittedAssignments}
-          </CustomText>
+
+        <View style={styles.statsSection}>
+          <View style={styles.statItem}>
+            <CustomText variant="caption" style={styles.statLabel}>
+              経験値
+            </CustomText>
+            <CustomText variant="body" weight="medium" style={styles.statValue}>
+              {item.experience}
+            </CustomText>
+          </View>
+          <View style={styles.statItem}>
+            <CustomText variant="caption" style={styles.statLabel}>
+              提出数
+            </CustomText>
+            <CustomText variant="body" weight="medium" style={styles.statValue}>
+              {item.submittedAssignments}
+            </CustomText>
+          </View>
         </View>
-      </View>
-    </TouchableOpacity>
-  );
+      </TouchableOpacity>
+    );
+  };
 
   const currentUser = mockRanking.find((user) => user.nickname === "あなた");
 
@@ -220,6 +262,12 @@ export const RankingPageUI: React.FC = () => {
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.listContainer}
         showsVerticalScrollIndicator={false}
+      />
+
+      <UserProfileModal
+        visible={modalVisible}
+        user={selectedUser}
+        onClose={() => setModalVisible(false)}
       />
     </View>
   );
@@ -310,11 +358,21 @@ const styles = StyleSheet.create({
   userInfo: {
     flex: 1,
   },
-  statsContainer: {
+  userName: {
+    marginBottom: 2,
+  },
+  userTitle: {
+    color: THEME.colors.text.secondary,
+  },
+  statsSection: {
     flexDirection: "row",
     gap: THEME.spacing.lg,
   },
   statItem: {
     alignItems: "center",
   },
+  statLabel: {
+    color: THEME.colors.text.secondary,
+  },
+  statValue: {},
 });
