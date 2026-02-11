@@ -25,7 +25,7 @@ interface UserCardMinimalProps {
 }
 
 const resolveAvatarSource = (
-  avatar?: string | ImageSourcePropType
+  avatar?: string | ImageSourcePropType,
 ): ImageSourcePropType | undefined => {
   if (!avatar) {
     return undefined;
@@ -62,18 +62,18 @@ export const UserCardMinimal: React.FC<UserCardMinimalProps> = ({
       </View>
 
       <View style={styles.content}>
-        <CustomText variant="body" weight="medium">
+        <CustomText variant="body" weight="medium" style={{ color: "#fff" }}>
           {user.nickname}
         </CustomText>
 
         {showLevel && (
-          <CustomText variant="caption" color="secondary">
+          <CustomText variant="caption" style={{ color: "#60a5fa" }}>
             Lv.{user.level} {user.title}
           </CustomText>
         )}
 
         {showDepartment && user.department && (
-          <CustomText variant="caption" color="tertiary">
+          <CustomText variant="caption" style={{ color: "#ccc" }}>
             {user.department} {user.grade}年
           </CustomText>
         )}
@@ -86,20 +86,16 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
     alignItems: "center",
-    padding: THEME.spacing.md + 4,
-    backgroundColor: THEME.colors.background.primary,
-    borderRadius: 16,
+    padding: THEME.spacing.md,
+    backgroundColor: "#222",
+    borderRadius: 12,
+    borderWidth: 2,
+    borderColor: "#fff",
     marginBottom: THEME.spacing.md,
     shadowColor: "#000",
-    shadowOffset: {
-      width: 0,
-      height: 3,
-    },
-    shadowOpacity: 0.15,
-    shadowRadius: 6,
-    elevation: 5,
-    borderWidth: 1,
-    borderColor: THEME.colors.border.primary,
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 3,
   },
   avatarContainer: {
     marginRight: THEME.spacing.md,
@@ -108,6 +104,8 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
+    borderWidth: 2,
+    borderColor: "#fff",
   },
   avatarPlaceholder: {
     width: 48,
@@ -116,6 +114,8 @@ const styles = StyleSheet.create({
     backgroundColor: THEME.colors.primary[500],
     alignItems: "center",
     justifyContent: "center",
+    borderWidth: 2,
+    borderColor: "#fff",
   },
   content: {
     flex: 1,
