@@ -1,34 +1,20 @@
 import React from "react";
 import { StyleSheet, View } from "react-native";
 import { THEME } from "../../../constants/theme";
-import { Icon } from "../../atoms/Icon";
 import { CustomText } from "../../atoms/Text";
 
 interface HeaderProps {
   title: string;
-  showBackButton?: boolean;
-  onBackPress?: () => void;
   rightComponent?: React.ReactNode;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   title,
-  showBackButton = false,
-  onBackPress,
   rightComponent,
 }) => {
   return (
     <View style={styles.container}>
-      <View style={styles.leftSection}>
-        {showBackButton && (
-          <Icon
-            name="arrow-back"
-            size={24}
-            color={THEME.colors.text.primary}
-            onPress={onBackPress}
-          />
-        )}
-      </View>
+      <View style={styles.leftSection} />
 
       <View style={styles.centerSection}>
         <CustomText variant="h3" weight="semibold">
