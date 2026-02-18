@@ -293,8 +293,9 @@ const styles = StyleSheet.create({
     height: 48,
     borderRadius: 24,
     marginRight: THEME.spacing.md,
-    borderWidth: 2,
-    borderColor: "#fff",
+    borderWidth: 3,
+    borderColor: "#ddd",
+    backgroundColor: "#ffffff",
   },
   avatarPlaceholder: {
     width: 48,
@@ -304,8 +305,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginRight: THEME.spacing.md,
-    borderWidth: 2,
-    borderColor: "#fff",
+    borderWidth: 3,
+    borderColor: "#ddd",
   },
   userInfo: {
     flex: 1,
