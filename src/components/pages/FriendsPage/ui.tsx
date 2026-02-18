@@ -180,7 +180,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    padding: THEME.spacing.lg,
+    paddingTop: 0,
+    paddingBottom: 10,
+    paddingHorizontal: THEME.spacing.lg,
     backgroundColor: THEME.colors.background.primary,
   },
   addButton: {
