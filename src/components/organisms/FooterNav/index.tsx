@@ -8,6 +8,7 @@ import { CustomText } from "../../atoms/Text";
 interface FooterNavProps {
   activeTab: string;
   onTabPress: (tab: string) => void;
+  onSearchPress?: () => void;
 }
 
 interface TabItem {
@@ -26,11 +27,17 @@ const tabs: TabItem[] = [
 export const FooterNav: React.FC<FooterNavProps> = ({
   activeTab,
   onTabPress,
+  onSearchPress,
 }) => {
   const insets = useSafeAreaInsets();
-  
+
   return (
-    <View style={[styles.container, { paddingBottom: Math.max(insets.bottom, THEME.spacing.md) }]}>
+    <View
+      style={[
+        styles.container,
+        { paddingBottom: Math.max(insets.bottom, THEME.spacing.md) },
+      ]}
+    >
       {tabs.map((tab) => {
         const isActive = activeTab === tab.id;
         return (
@@ -62,6 +69,17 @@ export const FooterNav: React.FC<FooterNavProps> = ({
           </TouchableOpacity>
         );
       })}
+      {activeTab === "friends" && (
+        <TouchableOpacity
+          accessibilityRole="button"
+          accessibilityLabel="友達検索"
+          onPress={onSearchPress}
+          activeOpacity={0.8}
+          style={styles.searchFab}
+        >
+          <Icon name="search" size={22} color="#ffffff" />
+        </TouchableOpacity>
+      )}
     </View>
   );
 };
@@ -72,6 +90,7 @@ const styles = StyleSheet.create({
     backgroundColor: THEME.colors.background.secondary,
     borderTopWidth: Dimensions.get("window").width >= 758 ? 0 : 1, ///要確認
     borderTopColor: THEME.colors.border.primary,
+    position: "relative",
   },
   tab: {
     flex: 1,
@@ -85,5 +104,23 @@ const styles = StyleSheet.create({
   activeTabLabel: {
     color: THEME.colors.primary[500],
     fontWeight: THEME.fontWeight.medium,
+  },
+  searchFab: {
+    position: "absolute",
+    right: THEME.spacing.md,
+    top: -70,
+    width: 50,
+    height: 50,
+    borderRadius: 24,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#82ABFC",
+    borderWidth: 2,
+    borderColor: "#BED4FF",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
+    elevation: 4,
   },
 });
