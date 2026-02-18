@@ -11,7 +11,7 @@ import {
   View,
 } from "react-native";
 import { THEME } from "../../../constants/theme";
-import { DEPARTMENT_MAJORS_MAP } from "../../../models/Profile/config";
+import { getDepartmentOptions } from "../../../models/Profile/config";
 import { ProfileData, ProfileFieldConfig } from "../../../models/Profile/types";
 import { StorageService } from "../../../repositories/storage";
 import { Icon } from "../../atoms/Icon";
@@ -31,6 +31,7 @@ export const ProfileFieldEditUI: React.FC<ProfileFieldEditUIProps> = ({
   const router = useRouter();
   const [value, setValue] = useState(currentValue);
   const [subValue, setSubValue] = useState("");
+  const [currentGrade, setCurrentGrade] = useState("");
 
   // ローカルストレージから初期値を読み込み
   useEffect(() => {
@@ -39,6 +40,11 @@ export const ProfileFieldEditUI: React.FC<ProfileFieldEditUIProps> = ({
         PROFILE_STORAGE_KEY
       );
       if (savedData) {
+        // 学年を取得（文学部の学域/専攻分岐に必要）
+        if (savedData.grade) {
+          setCurrentGrade(savedData.grade);
+        }
+
         if (fieldConfig.id === "department" && savedData.department) {
           setValue(savedData.department);
           if (savedData.departmentDetail) {
@@ -60,11 +66,28 @@ export const ProfileFieldEditUI: React.FC<ProfileFieldEditUIProps> = ({
   const maxLength = fieldConfig.maxLength;
   const keyboardType = fieldConfig.keyboardType || "default";
   const options = fieldConfig.options || [];
-  const subFieldName = fieldConfig.subField?.label;
-  const subPlaceholder = fieldConfig.subField?.placeholder;
 
-  // 選択された学部に対応する学科リストを取得
-  const availableMajors = value ? DEPARTMENT_MAJORS_MAP[value] : null;
+  // サブフィールドのラベルを動的に決定（文学部の場合）
+  let subFieldName = fieldConfig.subField?.label;
+  let subPlaceholder = fieldConfig.subField?.placeholder;
+
+  if (fieldConfig.id === "department" && value === "文学部") {
+    if (currentGrade === "1回生") {
+      subFieldName = "学域";
+      subPlaceholder = "学域を選んでください";
+    } else {
+      subFieldName = "専攻";
+      subPlaceholder = "専攻を選んでください";
+    }
+  } else if (fieldConfig.id === "department" && value === "情報理工学部") {
+    subFieldName = "コース";
+    subPlaceholder = "コースを選んでください";
+  }
+
+  // 選択された学部に対応する学科リストを取得（学年も考慮）
+  const availableMajors = value
+    ? getDepartmentOptions(value, currentGrade)
+    : null;
   const hasMajors = availableMajors && availableMajors.length > 0;
   const majorOptions = hasMajors
     ? availableMajors.map((major) => ({ label: major, value: major }))
@@ -106,6 +129,12 @@ export const ProfileFieldEditUI: React.FC<ProfileFieldEditUIProps> = ({
         updatedData.departmentDetail = subValue;
       } else {
         updatedData[fieldConfig.id] = value;
+
+        // 学年を変更した場合、文学部の学生であれば学科をクリア
+        // （1回生→2回生以上、または2回生以上→1回生の場合、選択肢が変わるため）
+        if (fieldConfig.id === "grade" && updatedData.department === "文学部") {
+          updatedData.departmentDetail = "";
+        }
       }
 
       // ローカルストレージに保存

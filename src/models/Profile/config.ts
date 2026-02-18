@@ -36,7 +36,7 @@ const LIT_MAJORS = [
 
 // 情報理工学部のコース
 const ISE_COURSES = [
-  "未配属",//1回生春学期は未配属
+  "未配属",
   "システムアーキテクトコース",
   "セキュリティ・ネットワークコース",
   "社会システムデザインコース",
@@ -51,7 +51,7 @@ export const DEPARTMENT_MAJORS_MAP: Record<string, string[] | null> = {
   法学部: null,
   産業社会学部: null,
   国際関係学部: ["国際関係学科", "アメリカン大学・立命館大学国際連携学科"],
-  文学部: LIT_MAJORS, 
+  文学部: LIT_MAJORS, // デフォルトは2回生以上（専攻）
   映像学部: null,
   経済学部: null,
   スポーツ健康科学部: null,
