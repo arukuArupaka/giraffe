@@ -68,7 +68,7 @@ const mockRanking: RankingUser[] = [
 ];
 
 const resolveAvatarSource = (
-  avatar?: string | ImageSourcePropType
+  avatar?: string | ImageSourcePropType,
 ): ImageSourcePropType | undefined => {
   if (!avatar) {
     return undefined;
@@ -80,7 +80,7 @@ const resolveAvatarSource = (
 const renderAvatar = (
   avatar: string | ImageSourcePropType | undefined,
   nickname: string,
-  size: number = 48
+  size: number = 48,
 ) => {
   const avatarSource = resolveAvatarSource(avatar);
   const dimensionStyle = {
@@ -106,7 +106,7 @@ const renderAvatar = (
 
 export const RankingPageUI: React.FC = () => {
   const [selectedPeriod, setSelectedPeriod] = useState<"current" | "all">(
-    "current"
+    "current",
   );
 
   const handleUserPress = (userId: string) => {
@@ -133,8 +133,8 @@ export const RankingPageUI: React.FC = () => {
               item.rank === 1
                 ? "#FFD700"
                 : item.rank === 2
-                ? "#C0C0C0"
-                : "#CD7F32"
+                  ? "#C0C0C0"
+                  : "#CD7F32"
             }
           />
         ) : (
@@ -147,10 +147,10 @@ export const RankingPageUI: React.FC = () => {
       <View style={styles.userSection}>
         {renderAvatar(item.avatar, item.nickname)}
         <View style={styles.userInfo}>
-          <CustomText variant="body" weight="medium">
+          <CustomText variant="body" weight="medium" style={{ color: "#fff" }}>
             {item.nickname}
           </CustomText>
-          <CustomText variant="caption" color="secondary">
+          <CustomText variant="caption" style={{ color: "#60a5fa" }}>
             Lv.{item.level} {item.title}
           </CustomText>
         </View>
@@ -158,18 +158,18 @@ export const RankingPageUI: React.FC = () => {
 
       <View style={styles.statsContainer}>
         <View style={styles.statItem}>
-          <CustomText variant="caption" color="secondary">
+          <CustomText variant="caption" style={{ color: "#ccc" }}>
             経験値
           </CustomText>
-          <CustomText variant="body" weight="medium">
+          <CustomText variant="body" weight="medium" style={{ color: "#fff" }}>
             {item.experience}
           </CustomText>
         </View>
         <View style={styles.statItem}>
-          <CustomText variant="caption" color="secondary">
+          <CustomText variant="caption" style={{ color: "#ccc" }}>
             提出数
           </CustomText>
-          <CustomText variant="body" weight="medium">
+          <CustomText variant="body" weight="medium" style={{ color: "#fff" }}>
             {item.submittedAssignments}
           </CustomText>
         </View>
@@ -234,7 +234,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
-    paddingVertical: THEME.spacing.sm,
+    paddingVertical: 0,
     paddingHorizontal: THEME.spacing.lg,
     backgroundColor: THEME.colors.background.primary,
   },
@@ -253,30 +253,27 @@ const styles = StyleSheet.create({
     backgroundColor: THEME.colors.primary[500],
   },
   listContainer: {
-    padding: THEME.spacing.lg,
+    padding: THEME.spacing.md,
+    paddingTop: 0,
   },
   rankingCard: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: THEME.colors.background.primary,
-    padding: THEME.spacing.md + 4,
-    borderRadius: 16,
+    backgroundColor: "#222",
+    borderRadius: 12,
+    borderWidth: 2,
+    borderColor: "#fff",
+    padding: THEME.spacing.md,
     marginBottom: THEME.spacing.md,
     shadowColor: "#000",
-    shadowOffset: {
-      width: 0,
-      height: 3,
-    },
-    shadowOpacity: 0.15,
-    shadowRadius: 6,
-    elevation: 5,
-    borderWidth: 1,
-    borderColor: THEME.colors.border.primary,
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 3,
   },
   currentUserCard: {
-    backgroundColor: THEME.colors.primary[50],
-    borderWidth: 2,
+    backgroundColor: "#1a3a52",
     borderColor: THEME.colors.primary[400],
+    borderWidth: 3,
   },
   rankContainer: {
     width: 40,
@@ -284,7 +281,7 @@ const styles = StyleSheet.create({
     marginRight: THEME.spacing.md,
   },
   rankNumber: {
-    color: THEME.colors.text.secondary,
+    color: "#FFD700",
   },
   userSection: {
     flexDirection: "row",
@@ -296,6 +293,9 @@ const styles = StyleSheet.create({
     height: 48,
     borderRadius: 24,
     marginRight: THEME.spacing.md,
+    borderWidth: 3,
+    borderColor: "#ddd",
+    backgroundColor: "#ffffff",
   },
   avatarPlaceholder: {
     width: 48,
@@ -305,6 +305,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginRight: THEME.spacing.md,
+    borderWidth: 3,
+    borderColor: "#ddd",
   },
   userInfo: {
     flex: 1,

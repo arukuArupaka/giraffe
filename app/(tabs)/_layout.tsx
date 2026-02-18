@@ -11,12 +11,12 @@ export default function TabsLayout() {
   const appState = useRef(AppState.currentState);
 
   useEffect(() => {
-    const subscription = AppState.addEventListener('change', nextAppState => {
+    const subscription = AppState.addEventListener("change", (nextAppState) => {
       if (
         appState.current.match(/inactive|background/) &&
-        nextAppState === 'active'
-      ) 
-      appState.current = nextAppState;
+        nextAppState === "active"
+      )
+        appState.current = nextAppState;
     });
 
     return () => {
@@ -46,6 +46,11 @@ export default function TabsLayout() {
     }
   };
 
+  const handleSearchPress = () => {
+    // 検索画面へ遷移
+    router.push("/friend/search");
+  };
+
   let activeTab = "assignments";
   if (pathname.startsWith("/friends")) activeTab = "friends";
   if (pathname.startsWith("/ranking")) activeTab = "ranking";
@@ -56,9 +61,13 @@ export default function TabsLayout() {
   // ルート('/')や'(tabs)'直下のときも課題タブをアクティブ扱いにする
   if (pathname === "/" || pathname === "/(tabs)") activeTab = "assignments";
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
+    <SafeAreaView style={styles.container} edges={["top"]}>
       <Slot />
-      <FooterNav activeTab={activeTab} onTabPress={handleTabPress} />
+      <FooterNav
+        activeTab={activeTab}
+        onTabPress={handleTabPress}
+        onSearchPress={handleSearchPress}
+      />
     </SafeAreaView>
   );
 }

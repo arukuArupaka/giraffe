@@ -134,15 +134,6 @@ export const FriendsPageUI: React.FC = () => {
 
   return (
     <View style={styles.container}>
-      <View style={styles.header}>
-        <Button
-          title="追加"
-          onPress={handleAddFriend}
-          size="sm"
-          style={styles.addButton}
-        />
-      </View>
-
       <View style={styles.tabContainer}>
         <TouchableOpacity
           style={[
@@ -173,21 +164,6 @@ export const FriendsPageUI: React.FC = () => {
             リクエスト (0)
           </CustomText>
         </TouchableOpacity>
-
-        <TouchableOpacity
-          style={[
-            styles.tabButton,
-            selectedTab === "search" && styles.activeTab,
-          ]}
-          onPress={() => setSelectedTab("search")}
-        >
-          <CustomText
-            variant="body"
-            color={selectedTab === "search" ? "primary" : "secondary"}
-          >
-            検索
-          </CustomText>
-        </TouchableOpacity>
       </View>
 
       {renderTabContent()}
@@ -204,7 +180,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    padding: THEME.spacing.lg,
+    paddingTop: 0,
+    paddingBottom: 10,
+    paddingHorizontal: THEME.spacing.lg,
     backgroundColor: THEME.colors.background.primary,
   },
   addButton: {

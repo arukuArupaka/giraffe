@@ -8,7 +8,7 @@ import { THEME } from "../src/constants/theme";
 
 export default function ErrorPage() {
   const handleGoHome = () => {
-    router.replace("/(tabs)");
+    router.replace("/");
   };
 
   return (

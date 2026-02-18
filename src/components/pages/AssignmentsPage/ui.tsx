@@ -1,6 +1,7 @@
 import { Icon } from "@/src/components/atoms/Icon";
 import { CustomText } from "@/src/components/atoms/Text";
 import { THEME } from "@/src/constants/theme";
+import { AssignmentModel } from "@/src/models/Assignment/model";
 import { NavigationService } from "@/src/repositories/navigation";
 import React, { useState } from "react";
 import {
@@ -11,39 +12,36 @@ import {
   View,
 } from "react-native";
 
-interface Assignment {
+// 簡易表示用のインターフェース
+interface AssignmentListItem {
   id: string;
   title: string;
   subject: string;
-  deadline: string;
+  deadline: Date;
   isSubmitted: boolean;
-  daysLeft: number;
 }
 
-const mockAssignments: Assignment[] = [
+const mockAssignments: AssignmentListItem[] = [
   {
     id: "1",
     title: "データベース設計レポート",
     subject: "データベース",
-    deadline: "2024-01-15",
+    deadline: new Date("2025-12-20"),
     isSubmitted: true,
-    daysLeft: 0,
   },
   {
     id: "2",
     title: "アルゴリズム課題",
     subject: "アルゴリズム",
-    deadline: "2024-01-20",
+    deadline: new Date("2025-12-25"),
     isSubmitted: false,
-    daysLeft: 3,
   },
   {
     id: "3",
     title: "Webアプリケーション開発",
     subject: "Web開発",
-    deadline: "2024-01-25",
+    deadline: new Date("2025-12-30"),
     isSubmitted: false,
-    daysLeft: 8,
   },
 ];
 
@@ -71,50 +69,65 @@ export const AssignmentsPageUI: React.FC = () => {
     NavigationService.navigate("/assignment/[id]", { id: assignmentId });
   };
 
-  const renderAssignmentItem = ({ item }: { item: Assignment }) => (
-    <TouchableOpacity
-      style={styles.assignmentCard}
-      onPress={() => handleAssignmentPress(item.id)}
-    >
-      <View style={styles.assignmentHeader}>
-        <CustomText variant="body" weight="medium">
-          {item.title}
-        </CustomText>
-        <View
-          style={[
-            styles.statusBadge,
-            item.isSubmitted ? styles.submittedBadge : styles.pendingBadge,
-          ]}
-        >
-          <CustomText variant="caption" color="inverse">
-            {item.isSubmitted ? "提出済み" : "未提出"}
+  const renderAssignmentItem = ({ item }: { item: AssignmentListItem }) => {
+    // 共通関数を使用して残り日数を計算
+    const daysLeft = AssignmentModel.calculateDaysLeft(item.deadline);
+    // 締切日を文字列形式に変換
+    const deadlineStr = AssignmentModel.formatDeadline(item.deadline);
+
+    return (
+      <TouchableOpacity
+        style={styles.assignmentCard}
+        onPress={() => handleAssignmentPress(item.id)}
+      >
+        <View style={styles.assignmentHeader}>
+          <CustomText variant="body" weight="medium">
+            {item.title}
           </CustomText>
-        </View>
-      </View>
-
-      <CustomText variant="caption" color="secondary" style={styles.subject}>
-        {item.subject}
-      </CustomText>
-
-      <View style={styles.assignmentFooter}>
-        <View style={styles.deadlineInfo}>
-          <Icon name="calendar" size={16} color={THEME.colors.text.secondary} />
-          <CustomText variant="caption" color="secondary">
-            締切: {item.deadline}
-          </CustomText>
-        </View>
-
-        {!item.isSubmitted && (
-          <CustomText
-            variant="caption"
-            color={item.daysLeft <= 3 ? "error" : "secondary"}
+          <View
+            style={[
+              styles.statusBadge,
+              item.isSubmitted ? styles.submittedBadge : styles.pendingBadge,
+            ]}
           >
-            {item.daysLeft}日後
-          </CustomText>
-        )}
-      </View>
-    </TouchableOpacity>
-  );
+            <CustomText variant="caption" color="inverse">
+              {item.isSubmitted ? "提出済み" : "未提出"}
+            </CustomText>
+          </View>
+        </View>
+
+        <CustomText variant="caption" color="secondary" style={styles.subject}>
+          {item.subject}
+        </CustomText>
+
+        <View style={styles.assignmentFooter}>
+          <View style={styles.deadlineInfo}>
+            <Icon
+              name="calendar"
+              size={16}
+              color={THEME.colors.text.secondary}
+            />
+            <CustomText variant="caption" color="secondary">
+              締切: {deadlineStr}
+            </CustomText>
+          </View>
+
+          {!item.isSubmitted && (
+            <CustomText
+              variant="caption"
+              color={daysLeft <= 3 ? "error" : "secondary"}
+            >
+              {daysLeft > 0
+                ? `${daysLeft}日後`
+                : daysLeft === 0
+                  ? "今日"
+                  : `${Math.abs(daysLeft)}日超過`}
+            </CustomText>
+          )}
+        </View>
+      </TouchableOpacity>
+    );
+  };
 
   return (
     <View style={styles.container}>
@@ -244,6 +257,7 @@ const styles = StyleSheet.create({
     borderColor: "#fff",
     padding: 15,
     marginHorizontal: 16,
+    marginTop: 0,
     marginBottom: 8,
     shadowColor: "#000",
     shadowOpacity: 0.25,
