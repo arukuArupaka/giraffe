@@ -11,9 +11,11 @@ import { CustomText } from "../../atoms/Text";
 
 interface InputWithLabelProps {
   label: string;
+  labelRight?: React.ReactNode;
   value: string;
   onChangeText: (text: string) => void;
   placeholder?: string;
+  maxLength?: number;
   secureTextEntry?: boolean;
   multiline?: boolean;
   numberOfLines?: number;
@@ -25,9 +27,11 @@ interface InputWithLabelProps {
 
 export const InputWithLabel: React.FC<InputWithLabelProps> = ({
   label,
+  labelRight,
   value,
   onChangeText,
   placeholder,
+  maxLength,
   secureTextEntry = false,
   multiline = false,
   numberOfLines = 1,
@@ -51,15 +55,19 @@ export const InputWithLabel: React.FC<InputWithLabelProps> = ({
 
   return (
     <View style={styles.container}>
-      <CustomText variant="label" style={styles.label}>
-        {label}
-      </CustomText>
+      <View style={styles.labelRow}>
+        <CustomText variant="label" style={styles.label}>
+          {label}
+        </CustomText>
+        {labelRight}
+      </View>
       <View style={inputContainerStyle}>
         <TextInput
           style={inputStyleCombined}
           value={value}
           onChangeText={onChangeText}
           placeholder={placeholder}
+          maxLength={maxLength}
           placeholderTextColor={THEME.colors.text.tertiary}
           secureTextEntry={secureTextEntry}
           multiline={multiline}
@@ -79,6 +87,11 @@ export const InputWithLabel: React.FC<InputWithLabelProps> = ({
 const styles = StyleSheet.create({
   container: {
     marginBottom: THEME.spacing.md,
+  },
+  labelRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
   },
   label: {
     marginBottom: THEME.spacing.sm,

@@ -1,5 +1,6 @@
 import { DropdownWithLabel } from "@/src/components/molecules/DropdownWithLabel";
 import { InputWithLabel } from "@/src/components/molecules/InputWithLabel";
+import { CustomText } from "@/src/components/atoms/Text";
 import { THEME } from "@/src/constants/theme";
 import { NavigationService } from "@/src/repositories/navigation";
 import React, { useState } from "react";
@@ -26,6 +27,8 @@ interface AssignmentFormData {
 }
 
 export default function AssignmentCreatePage() {
+  const CONTENT_MAX_LENGTH = 100;
+
   const [formData, setFormData] = useState<AssignmentFormData>({
     title: "",
     subject: "",
@@ -57,6 +60,8 @@ export default function AssignmentCreatePage() {
   const handleCancel = () => {
     NavigationService.goBack();
   };
+
+  const contentLength = formData.content.length;
 
   return (
     <ScrollView style={styles.container}>
@@ -98,13 +103,24 @@ export default function AssignmentCreatePage() {
 
         <InputWithLabel
           label="課題内容"
+          labelRight={
+            <CustomText
+              variant="caption"
+              color={
+                contentLength >= CONTENT_MAX_LENGTH ? "error" : "secondary"
+              }
+            >
+              {contentLength} / {CONTENT_MAX_LENGTH}文字
+            </CustomText>
+          }
           value={formData.content}
           onChangeText={(text) => {
-            if (text.length <= 100) {
+            if (text.length <= CONTENT_MAX_LENGTH) {
               setFormData({ ...formData, content: text });
             }
           }}
           placeholder="課題内容を入力してください（100文字以内）"
+          maxLength={CONTENT_MAX_LENGTH}
           multiline
           numberOfLines={4}
         />
