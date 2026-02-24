@@ -35,8 +35,8 @@ export default function RootLayout() {
             >
               <Ionicons
                 name="notifications"
-                size={26}
-                color="#ffffff"
+                size={20}
+                color="#888888"
               />
             </TouchableOpacity>
           ),
@@ -47,13 +47,15 @@ export default function RootLayout() {
 }
 const styles = StyleSheet.create({
   remindButton: {
-    marginRight: 1,
-    padding: 8,
+    marginRight: 3,
+    padding: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#2A2A2A",
-    borderRadius: 8,
-    width: 44,
-    height: 44,
+    backgroundColor: "#FFFFFF",
+    borderRadius: 50,
+    width: 30,
+    height: 30,
+    borderColor: "#888888",
+    borderWidth: 2,
   },
 });
