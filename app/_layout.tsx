@@ -1,6 +1,7 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { Image, StyleSheet, TouchableOpacity } from "react-native";
+import { StyleSheet, TouchableOpacity } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { THEME } from "../src/constants/theme";
 
@@ -32,9 +33,10 @@ export default function RootLayout() {
               }}
               style={styles.remindButton}
             >
-              <Image
-                source={require("../assets/images/bell-icon.png")}
-                style={styles.bellIcon}
+              <Ionicons
+                name="notifications"
+                size={26}
+                color="#ffffff"
               />
             </TouchableOpacity>
           ),
@@ -43,7 +45,6 @@ export default function RootLayout() {
     </SafeAreaProvider>
   );
 }
-
 const styles = StyleSheet.create({
   remindButton: {
     marginRight: 1,
@@ -54,10 +55,5 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     width: 44,
     height: 44,
-  },
-  bellIcon: {
-    width: 50,
-    height: 50,
-    resizeMode: "contain",
   },
 });
