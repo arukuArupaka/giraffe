@@ -102,34 +102,33 @@ const resolveAvatarSource = (
   return typeof avatar === "string" ? { uri: avatar } : avatar;
 };
 
-const renderAvatar = (
-  avatar: string | ImageSourcePropType | undefined,
-  nickname: string,
-  size: number = 48,
-) => {
-  const avatarSource = resolveAvatarSource(avatar);
-  const dimensionStyle = {
-    width: size,
-    height: size,
-    borderRadius: size / 2,
-  };
-
-  if (avatarSource) {
-    return (
-      <Image source={avatarSource} style={[styles.avatar, dimensionStyle]} />
-    );
-  }
-
-  return (
-    <View style={[styles.avatarPlaceholder, dimensionStyle]}>
-      <CustomText variant={size > 48 ? "h2" : "h3"} color="inverse">
-        {nickname.charAt(0).toUpperCase()}
-      </CustomText>
-    </View>
-  );
-};
-
 export const RankingPageUI: React.FC = () => {
+  const renderAvatar = (
+    avatar: string | ImageSourcePropType | undefined,
+    nickname: string,
+    size: number = 48,
+  ) => {
+    const avatarSource = resolveAvatarSource(avatar);
+    const dimensionStyle = {
+      width: size,
+      height: size,
+      borderRadius: size / 2,
+    };
+
+    if (avatarSource) {
+      return (
+        <Image source={avatarSource} style={[styles.avatar, dimensionStyle]} />
+      );
+    }
+
+    return (
+      <View style={[styles.avatarPlaceholder, dimensionStyle]}>
+        <CustomText variant={size > 48 ? "h2" : "h3"} color="inverse">
+          {nickname.charAt(0).toUpperCase()}
+        </CustomText>
+      </View>
+    );
+  };
   const [selectedPeriod, setSelectedPeriod] = useState<"current" | "all">(
     "current",
   );
@@ -178,20 +177,12 @@ export const RankingPageUI: React.FC = () => {
         </View>
 
         <View style={styles.userSection}>
-          {avatarSource ? (
-            <Image source={avatarSource} style={styles.avatar} />
-          ) : (
-            <View style={styles.avatarPlaceholder}>
-              <CustomText variant="h3" color="inverse">
-                {item.nickname.charAt(0).toUpperCase()}
-              </CustomText>
-            </View>
-          )}
+          {renderAvatar(item.avatar, item.nickname)}
           <View style={styles.userInfo}>
-            <CustomText variant="body" weight="medium" style={styles.userName}>
+            <CustomText variant="body" weight="medium">
               {item.nickname}
             </CustomText>
-            <CustomText variant="caption" style={styles.userTitle}>
+            <CustomText variant="caption" color="secondary">
               Lv.{item.level} {item.title}
             </CustomText>
           </View>
@@ -199,18 +190,18 @@ export const RankingPageUI: React.FC = () => {
 
         <View style={styles.statsSection}>
           <View style={styles.statItem}>
-            <CustomText variant="caption" style={styles.statLabel}>
+            <CustomText variant="caption" color="secondary">
               経験値
             </CustomText>
-            <CustomText variant="body" weight="medium" style={styles.statValue}>
+            <CustomText variant="body" weight="medium">
               {item.experience}
             </CustomText>
           </View>
           <View style={styles.statItem}>
-            <CustomText variant="caption" style={styles.statLabel}>
+            <CustomText variant="caption" color="secondary">
               提出数
             </CustomText>
-            <CustomText variant="body" weight="medium" style={styles.statValue}>
+            <CustomText variant="body" weight="medium">
               {item.submittedAssignments}
             </CustomText>
           </View>
@@ -307,25 +298,21 @@ const styles = StyleSheet.create({
   rankingCard: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: THEME.colors.background.primary,
-    padding: THEME.spacing.md + 4,
-    borderRadius: 16,
+    backgroundColor: "#222",
+    borderRadius: 12,
+    borderWidth: 2,
+    borderColor: "#fff",
+    padding: THEME.spacing.md,
     marginBottom: THEME.spacing.md,
     shadowColor: "#000",
-    shadowOffset: {
-      width: 0,
-      height: 3,
-    },
-    shadowOpacity: 0.15,
-    shadowRadius: 6,
-    elevation: 5,
-    borderWidth: 1,
-    borderColor: THEME.colors.border.primary,
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 3,
   },
   currentUserCard: {
-    backgroundColor: THEME.colors.primary[50],
-    borderWidth: 2,
+    backgroundColor: "#1a3a52",
     borderColor: THEME.colors.primary[400],
+    borderWidth: 3,
   },
   rankContainer: {
     width: 40,
@@ -333,7 +320,7 @@ const styles = StyleSheet.create({
     marginRight: THEME.spacing.md,
   },
   rankNumber: {
-    color: THEME.colors.text.secondary,
+    color: "#FFD700",
   },
   userSection: {
     flexDirection: "row",
@@ -345,6 +332,9 @@ const styles = StyleSheet.create({
     height: 48,
     borderRadius: 24,
     marginRight: THEME.spacing.md,
+    borderWidth: 3,
+    borderColor: "#ddd",
+    backgroundColor: "#ffffff",
   },
   avatarPlaceholder: {
     width: 48,
@@ -354,6 +344,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginRight: THEME.spacing.md,
+    borderWidth: 3,
+    borderColor: "#ddd",
   },
   userInfo: {
     flex: 1,
