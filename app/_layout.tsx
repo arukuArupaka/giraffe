@@ -1,5 +1,7 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { StyleSheet, TouchableOpacity } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { THEME } from "../src/constants/theme";
 
@@ -23,9 +25,37 @@ export default function RootLayout() {
             fontWeight: THEME.fontWeight.semibold,
             color: "#ffffff",
           },
-          // headerStatusBarHeight: 0,
+          headerRight: () => (
+            <TouchableOpacity
+              onPress={() => {
+                // リマインド機能の処理
+                console.log("Remind button pressed");
+              }}
+              style={styles.remindButton}
+            >
+              <Ionicons
+                name="notifications"
+                size={20}
+                color="#888888"
+              />
+            </TouchableOpacity>
+          ),
         }}
       />
     </SafeAreaProvider>
   );
 }
+const styles = StyleSheet.create({
+  remindButton: {
+    marginRight: 3,
+    padding: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#FFFFFF",
+    borderRadius: 50,
+    width: 30,
+    height: 30,
+    borderColor: "#888888",
+    borderWidth: 2,
+  },
+});
