@@ -56,7 +56,7 @@ export const InputWithLabel: React.FC<InputWithLabelProps> = ({
   return (
     <View style={styles.container}>
       <View style={styles.labelRow}>
-        <CustomText variant="label" style={styles.label}>
+        <CustomText variant="label">
           {label}
         </CustomText>
         {labelRight}
@@ -92,8 +92,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-  },
-  label: {
     marginBottom: THEME.spacing.sm,
   },
   inputContainer: {
