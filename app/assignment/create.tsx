@@ -114,11 +114,7 @@ export default function AssignmentCreatePage() {
             </CustomText>
           }
           value={formData.content}
-          onChangeText={(text) => {
-            if (text.length <= CONTENT_MAX_LENGTH) {
-              setFormData({ ...formData, content: text });
-            }
-          }}
+          onChangeText={(text) => setFormData({ ...formData, content: text })}
           placeholder="課題内容を入力してください（100文字以内）"
           maxLength={CONTENT_MAX_LENGTH}
           multiline
