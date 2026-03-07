@@ -1,38 +1,31 @@
-/**
- * 称号（アチーブメント）の定義
- * UserModel.getTitleByLevel のレベルテーブルと対応
- */
-
-export interface Achievement {
+﻿export type Achievement = {
   id: string;
   title: string;
   requiredLevel: number;
-}
+  icon: string;
+};
 
 export const ACHIEVEMENTS: Achievement[] = [
-  { id: "beginner", title: "初心者", requiredLevel: 1 },
-  { id: "apprentice", title: "見習い", requiredLevel: 2 },
-  { id: "training", title: "修行中", requiredLevel: 3 },
-  { id: "intermediate", title: "中級者", requiredLevel: 4 },
-  { id: "advanced", title: "上級者", requiredLevel: 5 },
-  { id: "expert", title: "達人", requiredLevel: 6 },
-  { id: "master", title: "マスター", requiredLevel: 7 },
-  { id: "legend", title: "伝説", requiredLevel: 8 },
-  { id: "god", title: "神", requiredLevel: 9 },
+  { id: "lv0", title: "初心", requiredLevel: 0, icon: "🌱" },
+  { id: "lv5", title: "見習い", requiredLevel: 5, icon: "📖" },
+  { id: "lv10", title: "熟練者", requiredLevel: 10, icon: "⚙️" },
+  { id: "lv15", title: "名人", requiredLevel: 15, icon: "🎯" },
+  { id: "lv20", title: "達人", requiredLevel: 20, icon: "🔥" },
+  { id: "lv25", title: "匠", requiredLevel: 25, icon: "🛠️" },
+  { id: "lv30", title: "覇者", requiredLevel: 30, icon: "👑" },
+  { id: "lv35", title: "伝説", requiredLevel: 35, icon: "⚡" },
+  { id: "lv40", title: "英雄", requiredLevel: 40, icon: "🦁" },
+  { id: "lv45", title: "賢聖", requiredLevel: 45, icon: "🔮" },
+  { id: "lv50", title: "神", requiredLevel: 50, icon: "✨" },
 ];
 
-/**
- * 指定レベルに対応する現在の称号を返す
- */
-export function getCurrentTitle(level: number): Achievement {
-  // レベル以下で最大の requiredLevel を持つ称号を返す
-  const unlocked = ACHIEVEMENTS.filter((a) => a.requiredLevel <= level);
-  return unlocked[unlocked.length - 1] ?? ACHIEVEMENTS[0];
-}
+export const isUnlocked = (
+  achievement: Achievement,
+  currentLevel: number,
+): boolean => currentLevel >= achievement.requiredLevel;
 
-/**
- * アチーブメントが解放済みかどうかを返す
- */
-export function isUnlocked(item: Achievement, currentLevel: number): boolean {
-  return currentLevel >= item.requiredLevel;
-}
+/** 現在レベルに対応する最新の称号を返す */
+export const getCurrentTitle = (currentLevel: number): Achievement => {
+  const unlocked = ACHIEVEMENTS.filter((a) => isUnlocked(a, currentLevel));
+  return unlocked[unlocked.length - 1] ?? ACHIEVEMENTS[0];
+};

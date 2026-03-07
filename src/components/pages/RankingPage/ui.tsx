@@ -214,37 +214,35 @@ export const RankingPageUI: React.FC = () => {
 
   return (
     <View style={styles.container}>
-      <View style={styles.header}>
-        <View style={styles.periodSelector}>
-          <TouchableOpacity
-            style={[
-              styles.periodButton,
-              selectedPeriod === "current" && styles.activePeriod,
-            ]}
-            onPress={() => setSelectedPeriod("current")}
+      <View style={styles.periodTabContainer}>
+        <TouchableOpacity
+          style={[
+            styles.periodTabButton,
+            selectedPeriod === "current" && styles.activePeriodTab,
+          ]}
+          onPress={() => setSelectedPeriod("current")}
+        >
+          <CustomText
+            variant="body"
+            color={selectedPeriod === "current" ? "primary" : "secondary"}
           >
-            <CustomText
-              variant="caption"
-              color={selectedPeriod === "current" ? "inverse" : "secondary"}
-            >
-              今期
-            </CustomText>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={[
-              styles.periodButton,
-              selectedPeriod === "all" && styles.activePeriod,
-            ]}
-            onPress={() => setSelectedPeriod("all")}
+            今期
+          </CustomText>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[
+            styles.periodTabButton,
+            selectedPeriod === "all" && styles.activePeriodTab,
+          ]}
+          onPress={() => setSelectedPeriod("all")}
+        >
+          <CustomText
+            variant="body"
+            color={selectedPeriod === "all" ? "primary" : "secondary"}
           >
-            <CustomText
-              variant="caption"
-              color={selectedPeriod === "all" ? "inverse" : "secondary"}
-            >
-              通年
-            </CustomText>
-          </TouchableOpacity>
-        </View>
+            通年
+          </CustomText>
+        </TouchableOpacity>
       </View>
 
       <FlatList
@@ -269,27 +267,20 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: THEME.colors.background.primary,
   },
-  header: {
+  periodTabContainer: {
     flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
-    paddingVertical: 0,
-    paddingHorizontal: THEME.spacing.lg,
     backgroundColor: THEME.colors.background.primary,
+    paddingHorizontal: THEME.spacing.lg,
   },
-  periodSelector: {
-    flexDirection: "row",
-    backgroundColor: THEME.colors.background.secondary,
-    borderRadius: THEME.borderRadius.full,
-    padding: THEME.spacing.xs,
+  periodTabButton: {
+    flex: 1,
+    paddingVertical: THEME.spacing.md,
+    alignItems: "center",
+    borderBottomWidth: 2,
+    borderBottomColor: "transparent",
   },
-  periodButton: {
-    paddingVertical: THEME.spacing.sm,
-    paddingHorizontal: THEME.spacing.md,
-    borderRadius: THEME.borderRadius.full,
-  },
-  activePeriod: {
-    backgroundColor: THEME.colors.primary[500],
+  activePeriodTab: {
+    borderBottomColor: THEME.colors.primary[500],
   },
   listContainer: {
     padding: THEME.spacing.md,

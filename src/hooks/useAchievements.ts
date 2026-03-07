@@ -2,10 +2,12 @@ import { useUser } from "@/src/services/UserManagement/context";
 
 /**
  * ユーザーのレベル情報を取得するフック
- * @param _userId - 将来の API 連携用（現在は UserContext から取得）
+ * @param _userId - 将来の Supabase API 連携用（現在は UserContext から取得）
  */
-export function useAchievements(_userId: string): { userLevel: number } {
+export const useAchievements = (
+  _userId: string,
+): { userLevel: number; loading: boolean } => {
   const { user } = useUser();
-  const userLevel = user?.level ?? 1;
-  return { userLevel };
-}
+  const userLevel = user?.level ?? 0;
+  return { userLevel, loading: false };
+};
