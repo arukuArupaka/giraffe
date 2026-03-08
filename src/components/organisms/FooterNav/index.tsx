@@ -1,5 +1,12 @@
 import React from "react";
 import { Dimensions, StyleSheet, TouchableOpacity, View } from "react-native";
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withSequence,
+  withSpring,
+  withTiming,
+} from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { THEME } from "../../../constants/theme";
 import { Icon } from "../../atoms/Icon";
@@ -24,6 +31,70 @@ const tabs: TabItem[] = [
   { id: "profile", label: "プロフ", icon: "person" },
 ];
 
+interface FooterTabButtonProps {
+  tab: TabItem;
+  isActive: boolean;
+  onPress: () => void;
+}
+
+const FooterTabButton: React.FC<FooterTabButtonProps> = ({
+  tab,
+  isActive,
+  onPress,
+}) => {
+  const scale = useSharedValue(isActive ? 1.16 : 1);
+
+  React.useEffect(() => {
+    scale.value = withSpring(isActive ? 1.16 : 1, {
+      damping: 10,
+      stiffness: 280,
+      mass: 0.45,
+    });
+  }, [isActive, scale]);
+
+  const animatedStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: scale.value }],
+  }));
+
+  const handlePress = () => {
+    scale.value = withSequence(
+      withTiming(0.82, { duration: 70 }),
+      withSpring(1.24, {
+        damping: 9,
+        stiffness: 340,
+        mass: 0.5,
+      }),
+      withSpring(isActive ? 1.16 : 1, {
+        damping: 11,
+        stiffness: 260,
+        mass: 0.45,
+      })
+    );
+    onPress();
+  };
+
+  return (
+    <TouchableOpacity style={styles.tab} onPress={handlePress} activeOpacity={0.8}>
+      <Animated.View style={[styles.tabInner, animatedStyle]}>
+        <Icon
+          name={tab.icon}
+          size={24}
+          color={
+            isActive ? THEME.colors.primary[500] : THEME.colors.text.tertiary
+          }
+        />
+        <CustomText
+          variant="caption"
+          color={isActive ? "primary" : "tertiary"}
+          style={StyleSheet.flatten([styles.tabLabel, isActive && styles.activeTabLabel])}
+        >
+          {tab.label}
+        </CustomText>
+      </Animated.View>
+    </TouchableOpacity>
+  );
+};
+
 export const FooterNav: React.FC<FooterNavProps> = ({
   activeTab,
   onTabPress,
@@ -41,32 +112,12 @@ export const FooterNav: React.FC<FooterNavProps> = ({
       {tabs.map((tab) => {
         const isActive = activeTab === tab.id;
         return (
-          <TouchableOpacity
+          <FooterTabButton
             key={tab.id}
-            style={styles.tab}
+            tab={tab}
+            isActive={isActive}
             onPress={() => onTabPress(tab.id)}
-            activeOpacity={0.7}
-          >
-            <Icon
-              name={tab.icon}
-              size={24}
-              color={
-                isActive
-                  ? THEME.colors.primary[500]
-                  : THEME.colors.text.tertiary
-              }
-            />
-            <CustomText
-              variant="caption"
-              color={isActive ? "primary" : "tertiary"}
-              style={StyleSheet.flatten([
-                styles.tabLabel,
-                isActive && styles.activeTabLabel,
-              ])}
-            >
-              {tab.label}
-            </CustomText>
-          </TouchableOpacity>
+          />
         );
       })}
       {activeTab === "friends" && (
@@ -97,6 +148,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingVertical: THEME.spacing.sm,
     paddingHorizontal: THEME.spacing.md,
+  },
+  tabInner: {
+    alignItems: "center",
+    justifyContent: "center",
   },
   tabLabel: {
     marginTop: THEME.spacing.xs,
