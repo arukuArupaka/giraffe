@@ -1,11 +1,15 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Stack } from "expo-router";
+import { Stack, usePathname } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import React from "react";
 import { StyleSheet, TouchableOpacity } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { THEME } from "../src/constants/theme";
+import { NavigationService } from "../src/repositories/navigation";
 
 export default function RootLayout() {
+  const pathname = usePathname();
+
   return (
     <SafeAreaProvider>
       <StatusBar
@@ -28,8 +32,16 @@ export default function RootLayout() {
           headerRight: () => (
             <TouchableOpacity
               onPress={() => {
-                // リマインド機能の処理
-                console.log("Remind button pressed");
+                console.log("Remind button pressed. pathname=", pathname);
+                if (pathname === "/assignment/remind") {
+                  if (NavigationService.canGoBack()) {
+                    NavigationService.goBack();
+                  } else {
+                    NavigationService.navigate("/");
+                  }
+                } else {
+                  NavigationService.navigate("/assignment/remind");
+                }
               }}
               style={styles.remindButton}
             >
