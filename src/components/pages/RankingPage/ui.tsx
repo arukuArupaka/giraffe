@@ -179,7 +179,7 @@ export const RankingPageUI: React.FC = () => {
         <View style={styles.userSection}>
           {renderAvatar(item.avatar, item.nickname)}
           <View style={styles.userInfo}>
-            <CustomText variant="body" weight="medium">
+            <CustomText variant="body" weight="medium" style={styles.nickname}>
               {item.nickname}
             </CustomText>
             <CustomText variant="caption" color="secondary">
@@ -193,7 +193,7 @@ export const RankingPageUI: React.FC = () => {
             <CustomText variant="caption" color="secondary">
               経験値
             </CustomText>
-            <CustomText variant="body" weight="medium">
+            <CustomText variant="body" weight="medium" style={styles.statValue}>
               {item.experience}
             </CustomText>
           </View>
@@ -201,7 +201,7 @@ export const RankingPageUI: React.FC = () => {
             <CustomText variant="caption" color="secondary">
               提出数
             </CustomText>
-            <CustomText variant="body" weight="medium">
+            <CustomText variant="body" weight="medium" style={styles.statValue}>
               {item.submittedAssignments}
             </CustomText>
           </View>
@@ -357,5 +357,10 @@ const styles = StyleSheet.create({
   statLabel: {
     color: THEME.colors.text.secondary,
   },
-  statValue: {},
+  nickname: {
+    color: "#ffffff",
+  },
+  statValue: {
+    color: "#ffffff",
+  },
 });
