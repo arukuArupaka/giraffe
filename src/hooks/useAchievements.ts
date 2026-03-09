@@ -1,27 +1,13 @@
-import { useEffect, useState } from "react";
-// import { supabase } from '../lib/supabase'; // 将来的に追加
+import { useUser } from "@/src/services/UserManagement/context";
 
-export const useAchievements = (userId: string) => {
-  const [userLevel, setUserLevel] = useState<number>(0);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    // 将来的にSupabaseから取得
-    // const fetchUserLevel = async () => {
-    //   const { data } = await supabase
-    //     .from('users')
-    //     .select('level')
-    //     .eq('id', userId)
-    //     .single();
-    //   setUserLevel(data?.level || 0);
-    //   setLoading(false);
-    // };
-    // fetchUserLevel();
-
-    // モックデータ（将来 Supabase に差し替え）
-    setUserLevel(18);
-    setLoading(false);
-  }, [userId]);
-
-  return { userLevel, loading };
+/**
+ * ユーザーのレベル情報を取得するフック
+ * @param _userId - 将来の Supabase API 連携用（現在は UserContext から取得）
+ */
+export const useAchievements = (
+  _userId: string,
+): { userLevel: number; loading: boolean } => {
+  const { user } = useUser();
+  const userLevel = user?.level ?? 0;
+  return { userLevel, loading: false };
 };

@@ -1,4 +1,4 @@
-export type Achievement = {
+﻿export type Achievement = {
   id: string;
   title: string;
   requiredLevel: number;
