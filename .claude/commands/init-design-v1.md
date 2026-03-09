@@ -1,121 +1,88 @@
 ---
-description: frontend/src向けFSD準拠のデモUI作成ルールを読み込む
+description: Expo RouterプロジェクトをFSD準拠へ段階移行するための実装ルールを読み込む
 ---
 
-以下のルールに従って、**Next.js App Router + FSD**前提でデモUIを作成してください。
+以下のルールに従って、**Expo Router + React Native**前提で実装してください。
 不明点があれば質問してください。
 
-## 0. このプロジェクトの前提（現状把握）
-
-このプロジェクトでは、`frontend/src`配下を以下の責務で整理する。
-
-- `app`: ルーティング責務
-- `page-components`: 画面実装責務
-- `widgets`: 全体共通UI責務
-- `features`: ユーザー操作責務
-- `entities`: ドメイン責務
-- `shared`: 共通基盤責務
-
 ---
 
-## 1. ディレクトリ構造とファイル命名
+## 1. ファイル構成
 
-### App層（Next.js App Router）
+### 方針
 
-- **できるだけ薄く**する
-- `app/.../page.tsx`は原則`page-components`のContainerを呼び出すだけにする
-- `app`に業務ロジック・大きなUI実装を書かない
+- `app` は薄く保ち、Container呼び出しのみ
+- 画面実装は `src/page-components` に集約
+- 共通UIは `src/shared/ui` と `src/widgets` に分離
+- ドメイン型・ドメインロジックは `src/entities` に集約
+- 一時的に既存 `src/components/*` を残して段階移行
 
-### 推奨構成
+### ファイル構成
 
 ```text
-frontend/src/
-├── __mocks__/
-├── __tests__/
-├── app/
-│   ├── (authenticated)/            # 認証必須ルートをここに集約
-│   │   ├── assignments/
-│   │   │   └── page.tsx        # return <HomeContainer />
-│   │   ├── friends/
-│   │   │   └── page.tsx        # return <HomeContainer />
-│   │   ├── ranking/
-│   │   │   └── page.tsx        # return <HomeContainer />
-│   │   ├── profile/
-│   │   │   └── page.tsx        # return <HomeContainer />
-│   │   ├── assignment/
-│   │   │   ├── [id]/
-│   │   │   │   └── page.tsx    # return <DetailContainer />
-│   │   │   └── create/
-│   │   │       └── page.tsx    # return <RegisterContainer />
-│   │   └── layout.tsx
-│   └── (public)/
-│       └── login/
-│           └── page.tsx        # return <LoginContainer />
-├── middleware.ts
+app/
+├── _layout.tsx
+├── _error.tsx
+├── index.tsx
+├── login.tsx
+├── achievements.tsx
+├── stats.tsx
+├── (tabs)/
+│   ├── _layout.tsx
+│   ├── assignments.tsx
+│   ├── friends.tsx
+│   ├── ranking.tsx
+│   └── profile.tsx
+├── assignment/
+│   ├── [id].tsx
+│   └── create.tsx
+├── friend/
+│   ├── _layout.tsx
+│   └── search.tsx
+└── profile/
+    ├── settings.tsx
+    └── edit/
+        ├── index.tsx
+        ├── nickname.tsx
+        ├── grade.tsx
+        ├── department.tsx
+        ├── hometown.tsx
+        ├── lab.tsx
+        └── email.tsx
+
+src/
 ├── page-components/
 │   ├── assignments/
 │   │   ├── home/
-│   │   │   ├── ui/
-│   │   │   │   └── HomeContainer.tsx
+│   │   │   ├── ui/HomeContainer.tsx
 │   │   │   ├── ui-block/
-│   │   │   │   ├── status-panel/
-│   │   │   │   │   └── ui/StatusPanel.tsx
-│   │   │   │   ├── quick-actions/
-│   │   │   │   │   └── ui/QuickActionsPanel.tsx
-│   │   │   │   ├── filter-tabs/
-│   │   │   │   │   ├── ui/AssignmentFilterTabs.tsx
-│   │   │   │   │   └── model/types.ts
-│   │   │   │   └── assignment-list/
-│   │   │   │       ├── ui/AssignmentListPanel.tsx
-│   │   │   │       ├── ui/components/AssignmentCard.tsx
-│   │   │   │       └── model/types.ts
 │   │   │   ├── dummy-data/
-│   │   │   │   └── assignments.ts
 │   │   │   └── model/
-│   │   │       └── types.ts
 │   │   ├── detail/
 │   │   │   ├── ui/DetailContainer.tsx
 │   │   │   └── ui-block/
-│   │   │       ├── overview-panel/ui/OverviewPanel.tsx
-│   │   │       └── submission-panel/ui/SubmissionPanel.tsx
 │   │   └── register/
 │   │       ├── ui/RegisterContainer.tsx
-│   │       └── ui-block/form-panel/ui/AssignmentFormPanel.tsx
+│   │       └── ui-block/
 │   ├── friends/
 │   │   ├── home/
-│   │   │   ├── ui/HomeContainer.tsx
-│   │   │   ├── ui-block/friends-list/ui/FriendsListPanel.tsx
-│   │   │   ├── ui-block/request-list/ui/FriendRequestPanel.tsx
-│   │   │   └── dummy-data/friends.ts
 │   │   └── search/
-│   │       └── ui/SearchContainer.tsx
 │   ├── ranking/
 │   │   └── home/
-│   │       ├── ui/HomeContainer.tsx
-│   │       ├── ui-block/period-tabs/ui/RankingPeriodTabs.tsx
-│   │       ├── ui-block/ranking-list/ui/RankingListPanel.tsx
-│   │       └── dummy-data/ranking.ts
 │   ├── profile/
-│   │   ├── home/ui/HomeContainer.tsx
-│   │   ├── edit/ui/EditContainer.tsx
+│   │   ├── home/
+│   │   ├── edit/
 │   │   ├── edit-field/
-│   │   │   ├── ui/FieldEditContainer.tsx
-│   │   │   └── ui-block/field-editor/ui/ProfileFieldEditorPanel.tsx
-│   │   └── settings/ui/SettingsContainer.tsx
+│   │   └── settings/
 │   ├── statistics/
 │   │   └── home/
-│   │       ├── ui/HomeContainer.tsx
-│   │       └── ui-block/chart-panel/ui/StatisticsChartPanel.tsx
 │   ├── achievements/
-│   │   └── home/ui/HomeContainer.tsx
+│   │   └── home/
 │   └── auth/
-│       └── login/ui/LoginContainer.tsx
-├── store/
+│       └── login/
 ├── widgets/
 │   ├── footer-nav/
-│   │   └── ui/FooterNavWidget.tsx
 │   └── app-header/
-│       └── ui/AppHeaderWidget.tsx
 ├── features/
 │   ├── assignment-filter/
 │   ├── friend-search/
@@ -127,137 +94,76 @@ frontend/src/
 │   ├── profile/
 │   ├── statistics/
 │   └── user/
-└── shared/
-    ├── ui/
-    │   ├── atoms/
-    │   ├── form-fields/
-    │   └── components/
-    ├── api/
-    ├── lib/
-    ├── config/
-    ├── types/
-    └── utils/
-```
-
-`app`に`AssignmentsHomeContainer.tsx`のようなファイルを並べるのは非推奨。  
-ルーティング責務とUI責務を分離するため、`app`はルート定義、`page-components`はUI実装に固定する。
-
-### 命名の実運用ルール（重複回避）
-
-- slice配下ではドメイン名を繰り返さない
-- 例: `page-components/friends/home/ui/HomeContainer.tsx`
-- import側でsliceが見えるため、`FriendsHomeContainer`のような重複命名は不要
-- ただし、slice外へ単体で公開する場合のみ`XxxxContainer`の明示名を許可
-
-### ui-blockとは
-
-- **目的**: UIブロック単位で`model`/`lib`/`config`を閉じ込め、責務を明確化する
-- **Container**: `ui/`にはContainerを配置。`widgets/`や`shared/`のimportは自由
-- **スライス内分離**: 各ui-block内に`model/`や`lib/`を持たせ、ロジックと型の対応関係を明確化
-- **注意**: ui-blockは「整理手段」であり、`widgets/shared`利用制限ではない
-
-### 命名ルール
-
-| 種類 | 命名パターン | 例 |
-|------|-------------|-----|
-| メインコンテナ（slice内） | `HomeContainer`, `DetailContainer`, `RegisterContainer` | `HomeContainer` |
-| メインコンテナ（slice外公開時） | `XxxxContainer` | `FriendsHomeContainer` |
-| ui-block名 | kebab-case | `assignment-list`, `status-panel` |
-| 分離コンポーネント | `XxxxPanel` | `RankingListPanel` |
-| 明確な役割がある場合 | `XxxxHeader`, `XxxxList`, `XxxxCard` | `ProfileHeader`, `FriendCard` |
-| 細かいコンポーネント | `ui-block/[block]/ui/components/`配下 | `SubmissionBadge.tsx` |
-| Widgetsのメイン | `XxxxWidget` | `FooterNavWidget` |
-
----
-
-## 2. バックエンド接続を見据えた実装
-
-### やること
-
-- UI状態のみフロントで管理（`currentPage`, `filterState`, `sortState`等）
-- アクション実行時は`alert()`で「xxxxxを削除（未実装）」のように表示
-- コメント: `// TODO: API呼び出し`
-
-### やらないこと
-
-- フロントでの重いフィルター・ソート・集計実装（バックエンドで行う）
-- 接続時に消す前提の複雑ロジック実装
-
-### どうしても必要な場合
-
-```typescript
-// 今後消す==========================================
-const filteredData = data.filter((item) => item.name.includes(searchQuery));
-// =================================================
+├── shared/
+│   ├── ui/
+│   ├── lib/
+│   ├── config/
+│   ├── types/
+│   └── utils/
+└── legacy/                      # 段階移行中のみ
+    ├── components/
+    ├── models/
+    ├── services/
+    └── repositories/
 ```
 
 ---
 
-## 3. ダミーデータ
+## 2. app層のルール
 
-### 配置
+- `app/**/*.tsx` は画面Containerを return するだけにする
+- 画面ロジック、表示ロジック、ダミーデータは `src/page-components/**` に置く
+- `Stack.Screen` 設定などルーティング固有設定のみ `app` で許可
 
-`slice/dummy-data/`内に作成（`ui/`と同階層）
+例:
+
+```tsx
+// app/(tabs)/ranking.tsx
+import { HomeContainer } from "@/src/page-components/ranking/home/ui/HomeContainer";
+
+export default function RankingTab() {
+  return <HomeContainer />;
+}
+```
+
+---
+
+## 3. 命名ルール
+
+- slice内Container: `HomeContainer`, `DetailContainer`, `RegisterContainer`, `EditContainer`, `SearchContainer`
+- slice外に公開する場合のみ `XxxxContainer`
+- ui-block名: kebab-case（例: `ranking-list`, `period-tabs`）
+- 分離コンポーネント: `XxxxPanel`
+- widgetsメイン: `XxxxWidget`
+
+---
+
+## 4. dummy-dataの配置
+
+### 原則
+
+- 画面専用の仮データは **そのslice配下** に置く
+- 配置: `src/page-components/[slice]/[screen]/dummy-data/*.ts`
 
 ### ルール
 
-- **型定義も同じファイルに書く**（後でentityの型と混乱しないようにする）
-- APIレスポンス仕様がある場合は、その形に寄せる
-
-```typescript
-// page-components/assignments/home/dummy-data/assignments.ts
-
-export interface AssignmentItem {
-  id: string;
-  title: string;
-  subject: string;
-  deadline: string;
-  isSubmitted: boolean;
-}
-
-export const dummyAssignments: AssignmentItem[] = [
-  {
-    id: "1",
-    title: "データベース設計レポート",
-    subject: "データベース",
-    deadline: "2026-03-20",
-    isSubmitted: false,
-  },
-];
-```
+- ダミーデータ用型は同ファイルに置いてよい
+- 複数画面で使う核型は `src/entities/*/model/types.ts` に置く
+- API接続時に消すロジックは `// TODO: API呼び出し` を残す
 
 ---
 
-## 4. 型定義の配置
+## 5. 型定義の置き方（推奨）
 
-| 状況 | 配置場所 |
-|------|----------|
-| ダミーデータ用（後で消える） | `slice/dummy-data/xxx.ts`内 |
-| ui-block専用の型（バックエンド接続後も残る） | `ui-block/[block]/model/types.ts` |
-| ページ全体で共有する型 | `slice/model/types.ts` |
-| 複数ページで共有する業務型 | `frontend/src/entities/[domain]/model/types.ts` |
+- ドメイン共通型: `src/entities/[domain]/model/types.ts`
+- 画面専用型: `src/page-components/[slice]/[screen]/model/types.ts`
+- 一時型（ダミーデータ専用）: `dummy-data/*.ts` 内
 
----
+使い分け:
 
-## 5. ローディング表示
-
-- shadcn/uiの`Skeleton`を使用
-- 配置: `slice/ui/skeleton/XxxxSkeleton.tsx`
-- API取得など、実際にローディングが発生する箇所にのみ作成する
-
-```tsx
-import { Skeleton } from "@/shared/ui/shadcn/ui/skeleton";
-
-export function AssignmentListSkeleton() {
-  return (
-    <div className="space-y-2">
-      <Skeleton className="h-10 w-full" />
-      <Skeleton className="h-10 w-full" />
-      <Skeleton className="h-10 w-full" />
-    </div>
-  );
-}
-```
+1. 複数機能で再利用するなら `entities`
+2. その画面だけなら `page-components/.../model`
+3. すぐ消えるなら `dummy-data` 内
 
 ---
 
@@ -265,57 +171,67 @@ export function AssignmentListSkeleton() {
 
 ### 基本
 
-- **shadcn/ui**をベースに作る（`frontend/src/shared/ui/shadcn/ui/`）
-- 現時点で未導入の部品は既存共通UIで実装し、導入後にshadcnへ置き換える
-- アイコンは**lucide-react**を使用（`<svg>`は使わない）
-- ボタンは**icon + text**の構成を積極的に使う
-- グラフ・チャートは**recharts**を使用
-- Dialogを使う場合、DialogTriggerとDialogContentは同じコンポーネントにまとめ、open状態は内部で管理する
-- ラベル付きインプットは`frontend/src/shared/ui/form-fields/ui/`にあるものを使う（パターンがない場合はここに新規追加する）
-- データがない時のUI（フィルター後の空状態など）は`frontend/src/shared/ui/components/empty-design/`から適切なものを選んで使う
-- 削除確認ダイアログは`frontend/src/shared/ui/components/delete-confirm-modal/`にあるものを使う（用途に応じて新規追加可）
+- UIは **NativeWindベース** で実装する（`tailwind.config.js`, `global.css`, `babel.config.js`）
+- 画面UIは `StyleSheet` を基本に記述し、`className` は補助的に使う（`src/components/pages/**/ui.tsx`, `src/page-components/**/ui/*.tsx`）
+- 共通UIは `src/shared/ui/` へ集約する（`src/shared/ui/components/*`, `src/shared/ui/form-fields/*`）
+- ボタンは `icon + text` を基本にする（`src/shared/ui/components/button/*`）
+- 空状態UIは共通化する（`src/shared/ui/components/empty-design/*`）
+- 削除確認は共通モーダル化する（`src/shared/ui/components/delete-confirm-modal/*`）
+- iOS/Android両対応を前提に、片方でのみ成立する実装を避ける（`src/shared/lib/platform/*`）
+
+### アイコン規約
+
+- アイコンライブラリは **`@expo/vector-icons/Ionicons` に統一** する（`src/components/atoms/Icon/index.tsx`）
+- 各画面で直接 `Ionicons` を呼ばず、必ず共通 `Icon` コンポーネント経由で使う（`src/components/atoms/Icon/index.tsx`）
+- 新しいアイコン名の追加は `Icon` コンポーネントの型定義を更新してから使う（`src/components/atoms/Icon/index.tsx`）
 
 ### レイアウト
 
-- 全体を`min-h-screen`にする
-- `flex min-h-0 flex-1`で子要素に引き継ぎ、スクロール箇所を適切に管理
-- 横幅は基本的に`w-full`で画面いっぱいに使う（`max-w-7xl mx-auto`のような中央寄せ+余白は避ける）
+- 画面ルートは `flex: 1`
+- スクロール領域は `ScrollView`/`FlatList` で分離
+- Safe area を考慮する
+- タップ領域は最小 `44x44` を目安に確保する
+- キーボード表示時は `KeyboardAvoidingView` などで入力欄の隠れを防ぐ
+- iOS/Androidの見た目差は `Platform.select` で吸収する
 
-```tsx
-<div className="flex min-h-screen flex-col">
-  <Header />
-  <main className="flex min-h-0 flex-1 flex-col">
-    <section className="flex-1 overflow-auto">{/* Content */}</section>
-  </main>
-</div>
-```
+### アニメーション（Reanimated）
+
+- `react-native-reanimated` を**頻繁に使用**する（タブ、FAB、カード、モーダル、リスト表示切替）
+- まず `scale` / `opacity` / `translate` の軽量アニメーションを優先する（`src/shared/lib/animation/presets.ts`）
+- レイアウト全体を毎フレーム再計算する重いアニメーションは避ける
+- アニメーション値は `useSharedValue`、スタイルは `useAnimatedStyle` に集約する（`src/shared/lib/animation/hooks/*`）
+- 画面共通のモーション定義は再利用可能なプリセットとして管理する（`src/shared/lib/animation/presets.ts`）
+- 画面固有モーションは各画面の `lib` に置く（`src/page-components/[slice]/[screen]/lib/animation.ts`）
+- 初期導入時は以下を必須にする
+
+1. `babel.config.js` に `react-native-reanimated/plugin` を追加（最後に配置）
+2. ルートレイアウトに `react-native-reanimated` の import を置く（`app/_layout.tsx`）
+3. 変更後は `npx expo start -c` でキャッシュクリア起動
 
 ### ナビゲーションUI
 
-- 全体で使うものは`widgets/`に配置
-- 画面固有ヘッダーは対象`page-components`内`ui-block/header/`に配置
+- 全体ナビゲーションは `widgets` に配置
+- 画面固有ヘッダーは `page-components` 内 `ui-block/header` へ分離
 
 ---
 
 ## 7. 禁止事項
 
-- **バレルファイル（index.ts）による公開API**
-- コンパイル速度低下を招くため禁止
-- 直接ファイルパスでimportする
+- バレルファイル（`index.ts`/`index.tsx`）の乱用
+- 依存方向を壊すimport
+- 一時実装をコメントなしで残すこと
 
 ---
 
-## 8. 既存構成からの移行指針
+## 8. 段階移行手順（実行順）
 
-- `frontend/src/components/pages/*` -> `frontend/src/page-components/*`へ移動
-- `frontend/src/components/organisms/*` -> `frontend/src/widgets/*`へ移動
-- `frontend/src/components/atoms|molecules` -> `frontend/src/shared/ui/*`へ段階移行
-- `frontend/src/models/*` -> `frontend/src/entities/*`へ段階移行
-- `frontend/src/repositories/navigation.ts` -> `frontend/src/shared/lib/navigation/*`
-- `frontend/src/repositories/storage.ts` -> `frontend/src/shared/utils/storage/*`
-- `frontend/src/services/*Management/context.tsx`は用途別に分離
-- 画面専用なら`page-components/[slice]/model/`
-- 横断状態なら`features/`または`store/`
+1. `src/components/pages/*` を `src/page-components/*` へ移動
+2. `src/components/organisms/*` を `src/widgets/*` へ移動
+3. `src/models/*` を `src/entities/*` へ移動
+4. `src/services/*`, `src/repositories/*`, `src/utils/*` を `src/shared/*` へ整理
+5. `src/navigation`, `src/navigations`, `src/screens`, `src/pages` の重複を解消
+
+移行中は import の互換レイヤーを一時許可し、段階的に削除する。
 
 ---
 
