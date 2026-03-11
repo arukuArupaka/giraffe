@@ -182,7 +182,7 @@ const styles = StyleSheet.create({
   form: {
     padding: THEME.spacing.lg,
     paddingBottom: 400,
-    gap: THEME.spacing.md,
+    gap: THEME.spacing.xs,
   },
   buttonContainer: {
     flexDirection: "row",
