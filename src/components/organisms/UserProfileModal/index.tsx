@@ -229,7 +229,7 @@ const styles = StyleSheet.create({
     height: 100,
     borderRadius: 50,
     borderWidth: 3,
-    borderColor: THEME.colors.primary[500],
+    borderColor: THEME.colors.gray[300],
   },
   avatarPlaceholder: {
     width: 100,
