@@ -1,4 +1,6 @@
 import { getUserAvatar } from "@/src/constants/userAvatars";
+import { DisplayRanking } from "@/src/models/Ranking/types";
+import { useRanking } from "@/src/services/RankingSystem/context";
 import React, { useState } from "react";
 import {
   FlatList,
@@ -13,7 +15,8 @@ import { Icon } from "../../atoms/Icon";
 import { CustomText } from "../../atoms/Text";
 import { UserProfileModal } from "../../organisms/UserProfileModal";
 
-interface RankingUser {
+// UserProfileModal が要求する型に合わせたアダプター
+interface ModalUser {
   id: string;
   nickname: string;
   level: number;
@@ -23,92 +26,43 @@ interface RankingUser {
   departmentDetail?: string;
   grade?: number;
   hometown?: string;
-  experience: number;
-  submittedAssignments: number;
-  rank: number;
-  avatar?: string | ImageSourcePropType;
+  avatar?: ImageSourcePropType;
 }
 
-const mockRanking: RankingUser[] = [
-  {
-    id: "1",
-    nickname: "こうき",
-    level: 8,
-    title: "伝説",
-    university: "立命館大学",
-    department: "理工学部",
-    departmentDetail: "情報理工学科",
-    grade: 3,
-    hometown: "大阪府",
-    experience: 750,
-    submittedAssignments: 45,
-    rank: 1,
-    avatar: getUserAvatar("1"),
-  },
-  {
-    id: "2",
-    nickname: "たいが",
-    level: 7,
-    title: "マスター",
-    university: "立命館大学",
-    department: "理工学部",
-    departmentDetail: "電子情報工学科",
-    grade: 2,
-    hometown: "京都府",
-    experience: 650,
-    submittedAssignments: 38,
-    rank: 2,
-    avatar: getUserAvatar("2"),
-  },
-  {
-    id: "3",
-    nickname: "堀ちゃん",
-    level: 6,
-    title: "達人",
-    university: "立命館大学",
-    department: "理工学部",
-    departmentDetail: "機械工学科",
-    grade: 3,
-    hometown: "兵庫県",
-    experience: 580,
-    submittedAssignments: 32,
-    rank: 3,
-    avatar: getUserAvatar("3"),
-  },
-  {
-    id: "4",
-    nickname: "あなた",
-    level: 5,
-    title: "上級者",
-    university: "立命館大学",
-    department: "理工学部",
-    departmentDetail: "情報理工学科",
-    grade: 3,
-    hometown: "滋賀県",
-    experience: 450,
-    submittedAssignments: 23,
-    rank: 4,
-    avatar: getUserAvatar("4"),
-  },
-];
-
-const resolveAvatarSource = (
-  avatar?: string | ImageSourcePropType,
-): ImageSourcePropType | undefined => {
-  if (!avatar) {
-    return undefined;
-  }
-
-  return typeof avatar === "string" ? { uri: avatar } : avatar;
-};
+const toModalUser = (item: DisplayRanking): ModalUser => ({
+  id: item.userId,
+  nickname: item.nickname,
+  level: item.level,
+  title: item.title,
+  university: item.university,
+  department: item.department,
+  departmentDetail: item.departmentDetail,
+  grade: item.grade,
+  hometown: item.hometown,
+  avatar: item.avatarKey ? getUserAvatar(item.avatarKey) : undefined,
+});
 
 export const RankingPageUI: React.FC = () => {
+  const { currentSemesterRankings, annualRankings } = useRanking();
+
+  const [selectedPeriod, setSelectedPeriod] = useState<"current" | "all">(
+    "current",
+  );
+  const [selectedUser, setSelectedUser] = useState<ModalUser | null>(null);
+  const [modalVisible, setModalVisible] = useState(false);
+
+  // タブに応じて表示するランキングリストを切り替える
+  const rankingData =
+    selectedPeriod === "current" ? currentSemesterRankings : annualRankings;
+
   const renderAvatar = (
-    avatar: string | ImageSourcePropType | undefined,
+    avatarKey: string | undefined,
     nickname: string,
     size: number = 48,
   ) => {
-    const avatarSource = resolveAvatarSource(avatar);
+    const avatarSource: ImageSourcePropType | undefined = avatarKey
+      ? getUserAvatar(avatarKey)
+      : undefined;
     const dimensionStyle = {
       width: size,
       height: size,
@@ -129,19 +83,13 @@ export const RankingPageUI: React.FC = () => {
       </View>
     );
   };
-  const [selectedPeriod, setSelectedPeriod] = useState<"current" | "all">(
-    "current",
-  );
-  const [selectedUser, setSelectedUser] = useState<RankingUser | null>(null);
-  const [modalVisible, setModalVisible] = useState(false);
 
-  const handleUserPress = (user: RankingUser) => {
-    setSelectedUser(user);
+  const handleUserPress = (item: DisplayRanking) => {
+    setSelectedUser(toModalUser(item));
     setModalVisible(true);
   };
 
-  const renderRankingItem = ({ item }: { item: RankingUser }) => {
-    const avatarSource = resolveAvatarSource(item.avatar);
+  const renderRankingItem = ({ item }: { item: DisplayRanking }) => {
     const isCurrentUser = item.nickname === "あなた";
 
     return (
@@ -177,7 +125,7 @@ export const RankingPageUI: React.FC = () => {
         </View>
 
         <View style={styles.userSection}>
-          {renderAvatar(item.avatar, item.nickname)}
+          {renderAvatar(item.avatarKey, item.nickname)}
           <View style={styles.userInfo}>
             <CustomText variant="body" weight="medium">
               {item.nickname}
@@ -202,15 +150,13 @@ export const RankingPageUI: React.FC = () => {
               提出数
             </CustomText>
             <CustomText variant="body" weight="medium">
-              {item.submittedAssignments}
+              {item.submissionCount}
             </CustomText>
           </View>
         </View>
       </TouchableOpacity>
     );
   };
-
-  const currentUser = mockRanking.find((user) => user.nickname === "あなた");
 
   return (
     <View style={styles.container}>
@@ -246,9 +192,9 @@ export const RankingPageUI: React.FC = () => {
       </View>
 
       <FlatList
-        data={mockRanking}
+        data={rankingData}
         renderItem={renderRankingItem}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(item) => item.userId}
         contentContainerStyle={styles.listContainer}
         showsVerticalScrollIndicator={false}
       />
