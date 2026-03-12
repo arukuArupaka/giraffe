@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, Text, TextStyle } from "react-native";
+import { StyleProp, StyleSheet, Text, TextStyle } from "react-native";
 import { THEME } from "../../../constants/theme";
 
 interface TextProps {
@@ -14,7 +14,7 @@ interface TextProps {
     | "success";
   weight?: "normal" | "medium" | "semibold" | "bold";
   align?: "left" | "center" | "right";
-  style?: TextStyle;
+  style?: StyleProp<TextStyle>;
   numberOfLines?: number;
 }
 
