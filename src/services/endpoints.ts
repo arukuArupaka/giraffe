@@ -1,34 +1,34 @@
 export const API_ENDPOINTS = {
   // 認証
   AUTH: {
-    LOGIN: '/auth/login',
-    REGISTER: '/auth/register',
-    LOGOUT: '/auth/logout',
-    REFRESH: '/auth/refresh',
+    LOGIN: "/auth/login",
+    REGISTER: "/auth/register",
+    LOGOUT: "/auth/logout",
+    REFRESH: "/auth/refresh",
   },
 
   // ユーザー
   USER: {
-    PROFILE: '/user/profile',
-    UPDATE_PROFILE: '/user/profile',
-    STATS: '/user/stats',
+    PROFILE: "/user/profile",
+    UPDATE_PROFILE: "/user/profile",
+    STATS: "/user/stats",
   },
 
   // 課題
   ASSIGNMENTS: {
-    LIST: '/assignments',
-    CREATE: '/assignments',
+    LIST: "/assignments",
+    CREATE: "/assignments",
     UPDATE: (id: string) => `/assignments/${id}`,
     DELETE: (id: string) => `/assignments/${id}`,
     SUBMIT: (id: string) => `/assignments/${id}/submit`,
-    STATS: '/assignments/stats',
+    STATS: "/assignments/stats",
   },
 
   // 友達
   FRIENDS: {
-    LIST: '/friends',
-    REQUESTS: '/friends/requests',
-    SEND_REQUEST: '/friends/requests',
+    LIST: "/friends",
+    REQUESTS: "/friends/requests",
+    SEND_REQUEST: "/friends/requests",
     ACCEPT_REQUEST: (id: string) => `/friends/requests/${id}/accept`,
     REJECT_REQUEST: (id: string) => `/friends/requests/${id}/reject`,
     REMOVE: (id: string) => `/friends/${id}`,
@@ -36,8 +36,8 @@ export const API_ENDPOINTS = {
 
   // グループ
   GROUPS: {
-    LIST: '/groups',
-    CREATE: '/groups',
+    LIST: "/groups",
+    CREATE: "/groups",
     UPDATE: (id: string) => `/groups/${id}`,
     DELETE: (id: string) => `/groups/${id}`,
     JOIN: (id: string) => `/groups/${id}/join`,
@@ -47,30 +47,29 @@ export const API_ENDPOINTS = {
 
   // メッセージ
   MESSAGES: {
-    LIST: '/messages',
-    SEND: '/messages',
+    LIST: "/messages",
+    SEND: "/messages",
     MARK_READ: (id: string) => `/messages/${id}/read`,
-    CHAT_ROOMS: '/messages/rooms',
+    CHAT_ROOMS: "/messages/rooms",
   },
 
   // ランキング
   RANKING: {
-    CURRENT_SEMESTER: '/ranking/current',
-    HISTORY: '/ranking/history',
-    USER_RANK: '/ranking/user',
+    CURRENT_SEMESTER: "/ranking/current",
+    HISTORY: "/ranking/history",
+    USER_RANK: "/ranking/user",
   },
 
   // 通知
   NOTIFICATIONS: {
-    LIST: '/notifications',
+    LIST: "/notifications",
     MARK_READ: (id: string) => `/notifications/${id}/read`,
-    MARK_ALL_READ: '/notifications/read-all',
+    MARK_ALL_READ: "/notifications/read-all",
   },
 
   // 実績
   ACHIEVEMENTS: {
-    LIST: '/achievements',
+    LIST: "/achievements",
     UNLOCK: (id: string) => `/achievements/${id}/unlock`,
   },
 } as const;
-
