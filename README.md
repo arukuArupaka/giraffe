@@ -191,7 +191,7 @@ Achievement（実績の型・定義）
 
 ---
 
-## 🚀 Setup & Run
+## ⚙️ Setup & Run
 
 ```bash
 npm ci
