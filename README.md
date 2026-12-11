@@ -11,7 +11,6 @@
 | プロジェクト名 | しめきりん |
 | 開発形態 | チーム開発（4名） |
 | 開発期間 | 約6か月 |
-| 担当 | フロントエンド実装 |
 | プラットフォーム | iOS・Android（Expo Webにも対応） |
 | 使用技術 | React Native、Expo、TypeScript、Expo Router、AsyncStorage、Git、GitHub |
 
